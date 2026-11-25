@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+
+const title = "Page not found | NM Bath Upgrades";
+const description = "That page is not on the NM Bath Upgrades site. Call (605) 290-6399 or go back to the services list.";
+---
+
+<Base title={title} description={description} path="/404/" noindex>
+  <header class="page-hero wrap">
+    <h1>That page is not here</h1>
+    <p class="lede">The address may have changed. The services, the towns, and the phone number are still on the site.</p>
+    <p class="actions">
+      <a class="btn btn-primary" href="/">Home</a>
+      <a class="btn btn-ghost" href="/services/">Services</a>
+      <a class="btn btn-ghost" href="/contact/">Free quote</a>
+    </p>
+  </header>
+</Base>

@@ -1,0 +1,81 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FaqList from "../../components/FaqList.astro";
+import QuoteForm from "../../components/QuoteForm.astro";
+import { areas, getArea } from "../../data/areas";
+import { services } from "../../data/services";
+import { breadcrumbNode, faqNode } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return areas.map((area) => ({
+    params: { slug: area.slug },
+    props: { area },
+  }));
+}
+
+const { area } = Astro.props;
+const nearby = area.nearby.map((slug) => getArea(slug)).filter((item) => item !== undefined);
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Service area", path: "/service-areas/" },
+  { name: area.name, path: `/service-areas/${area.slug}/` },
+];
+---
+
+<Base
+  title={area.title}
+  description={area.description}
+  path={`/service-areas/${area.slug}/`}
+  quoteHref="#quote"
+  extraSchema={[breadcrumbNode(crumbs), faqNode(area.faqs)]}
+>
+  <header class="page-hero wrap">
+    <Breadcrumbs items={crumbs} />
+    <p class="kicker">{area.county}</p>
+    <h1>{area.h1}</h1>
+    <p class="drive">{area.drive}</p>
+  </header>
+
+  <article class="section wrap prose">
+    {area.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    <h2>{area.angleHeading}</h2>
+    {area.angle.map((paragraph) => <p>{paragraph}</p>)}
+  </article>
+
+  <section class="section wrap">
+    <h2>Work we quote in {area.name}</h2>
+    <p>The details live on the service pages. This list is how you get there, not a second copy of each one.</p>
+    <ul class="related">
+      {
+        services.map((service) => (
+          <li>
+            <a href={`/services/${service.slug}/`}>{service.name}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section wrap">
+    <h2>Nearby on this list</h2>
+    <div class="area-grid">
+      {
+        nearby.map((item) => (
+          <a class="area-card" href={`/service-areas/${item.slug}/`}>
+            <h3>{item.name}</h3>
+            <p class="drive">{item.drive}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <div class="wrap">
+    <FaqList faqs={area.faqs} heading={`${area.name} questions`} />
+  </div>
+
+  <div class="wrap">
+    <QuoteForm preselectTown={area.slug} pagePath={`/service-areas/${area.slug}/`} />
+  </div>
+</Base>

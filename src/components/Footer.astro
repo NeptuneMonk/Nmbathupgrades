@@ -1,0 +1,59 @@
+---
+import { areas } from "../data/areas";
+import { addressLine, business, mapsUrl } from "../data/business";
+import { services } from "../data/services";
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-label">{business.name}</p>
+      <address>
+        {business.dbaLine}<br />
+        <a href={mapsUrl} rel="noopener noreferrer">{addressLine}</a><br />
+        <a href={`tel:${business.phoneTel}`}>{business.phoneDisplay}</a>
+      </address>
+      {
+        business.hours ? (
+          <ul>
+            {business.hours.lines.map((line) => (
+              <li>{line}</li>
+            ))}
+          </ul>
+        ) : null
+      }
+      {business.licenseNumber ? <p>License {business.licenseNumber}</p> : null}
+      <p><a href={business.facebookPage} rel="noopener noreferrer">Facebook</a></p>
+    </div>
+    <div>
+      <p class="footer-label">Services</p>
+      <ul>
+        {
+          services.map((service) => (
+            <li>
+              <a href={`/services/${service.slug}/`}>{service.name}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <p class="footer-label">Service area</p>
+      <ul>
+        {
+          areas.map((area) => (
+            <li>
+              <a href={`/service-areas/${area.slug}/`}>{area.name}, SD</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>
+      {business.legalName}. {addressLine}. {business.phoneDisplay}.
+      <a href="/privacy/">Privacy</a>
+    </p>
+  </div>
+</footer>

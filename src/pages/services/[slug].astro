@@ -1,0 +1,86 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import FaqList from "../../components/FaqList.astro";
+import QuoteForm from "../../components/QuoteForm.astro";
+import { business } from "../../data/business";
+import { getService, services } from "../../data/services";
+import { breadcrumbNode, faqNode, serviceNode } from "../../lib/schema";
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const related = service.related.map((slug) => getService(slug)).filter((item) => item !== undefined);
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Services", path: "/services/" },
+  { name: service.name, path: `/services/${service.slug}/` },
+];
+---
+
+<Base
+  title={service.title}
+  description={service.description}
+  path={`/services/${service.slug}/`}
+  quoteHref="#quote"
+  extraSchema={[breadcrumbNode(crumbs), serviceNode(service), faqNode(service.faqs)]}
+>
+  <header class="page-hero wrap">
+    <Breadcrumbs items={crumbs} />
+    <p class="kicker">Aberdeen and nearby towns</p>
+    <h1>{service.h1}</h1>
+    <p class="lede">{service.lead}</p>
+    <p class="actions">
+      <a class="btn btn-primary" href="#quote">Request a free quote</a>
+      <a class="btn btn-ghost" href={`tel:${business.phoneTel}`}>Call {business.phoneDisplay}</a>
+    </p>
+  </header>
+
+  <section class="section wrap prose">
+    <h2>What the visit usually covers</h2>
+    <p>
+      The quote lists what is included for your room. The items below are the kind of work the visit covers.
+      Not every item applies to every house.
+    </p>
+    <ul class="included">
+      {service.included.map((item) => <li>{item}</li>)}
+    </ul>
+    {
+      service.sections.map((section) => (
+        <>
+          <h2>{section.heading}</h2>
+          {section.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </>
+      ))
+    }
+  </section>
+
+  <div class="wrap">
+    <FaqList faqs={service.faqs} />
+  </div>
+
+  <section class="section wrap">
+    <h2>Related work</h2>
+    <ul class="related">
+      {related.map((item) => (
+        <li>
+          <a href={`/services/${item.slug}/`}>{item.name}</a>
+        </li>
+      ))}
+      <li>
+        <a href="/service-areas/">Towns we schedule</a>
+      </li>
+    </ul>
+  </section>
+
+  <div class="wrap">
+    <QuoteForm preselectService={service.slug} pagePath={`/services/${service.slug}/`} />
+  </div>
+</Base>

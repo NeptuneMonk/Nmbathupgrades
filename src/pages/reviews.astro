@@ -1,0 +1,70 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { business } from "../data/business";
+import { reviews } from "../data/reviews";
+import { breadcrumbNode, reviewNodes } from "../lib/schema";
+
+const title = "Customer Reviews | NM Bath Upgrades";
+const description =
+  "Customer reviews for NM Bath Upgrades in Aberdeen, SD. None are published on this site until the wording is a real review.";
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Reviews", path: "/reviews/" },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  path="/reviews/"
+  extraSchema={[breadcrumbNode(crumbs), ...reviewNodes(reviews)]}
+>
+  <header class="page-hero wrap">
+    <Breadcrumbs items={crumbs} />
+    <p class="kicker">Reviews</p>
+    <h1>Customer reviews</h1>
+    <p class="lede">
+      Reviews on this page are written by customers and posted with their words intact. Nothing is listed until that is true.
+    </p>
+  </header>
+  <!-- TODO(owner): Add real reviews in src/data/reviews.ts. Do not invent quotes. -->
+  <section class="section wrap">
+    {
+      reviews.length === 0 ? (
+        <div class="notice">
+          <h2>No reviews published yet</h2>
+          <p>
+            When a customer review is ready, it will show up here with the person's name. Star ratings are not
+            shown unless a real review includes them.
+          </p>
+          <p>
+            The <a href={business.facebookPage}>Facebook page</a> is the one the shop shared. This site does not
+            reprint posts from it.
+          </p>
+          <p>
+            <a class="btn btn-primary" href={`tel:${business.phoneTel}`}>
+              Call {business.phoneDisplay}
+            </a>
+          </p>
+        </div>
+      ) : (
+        <ul class="review-list">
+          {reviews.map((review) => (
+            <li>
+              <blockquote>
+                <p>{review.quote}</p>
+                <footer>
+                  <cite>{review.name}</cite>
+                  {review.town ? <span> · {review.town}</span> : null}
+                  {review.date ? <span> · {review.date}</span> : null}
+                  {review.source ? <span> · {review.source}</span> : null}
+                </footer>
+              </blockquote>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+</Base>

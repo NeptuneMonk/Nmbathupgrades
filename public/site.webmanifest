@@ -1,0 +1,15 @@
+{
+  "name": "NM Bath Upgrades",
+  "short_name": "NM Bath",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f3eee4",
+  "theme_color": "#1a3f38",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

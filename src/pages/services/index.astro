@@ -1,0 +1,46 @@
+---
+import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import QuoteForm from "../../components/QuoteForm.astro";
+import { services } from "../../data/services";
+import { breadcrumbNode } from "../../lib/schema";
+
+const title = "Bathroom Upgrade Services in Aberdeen | NM Bath Upgrades";
+const description =
+  "Bathroom services from NM Bath Upgrades in Aberdeen: tub-to-shower conversions, walk-in showers, remodels, vanities, tile, and aging-in-place work.";
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Services", path: "/services/" },
+];
+---
+
+<Base title={title} description={description} path="/services/" quoteHref="#quote" extraSchema={[breadcrumbNode(crumbs)]}>
+  <header class="page-hero wrap">
+    <Breadcrumbs items={crumbs} />
+    <p class="kicker">Services</p>
+    <h1>Bathroom work we quote in Aberdeen</h1>
+    <p class="lede">
+      Each page below is one kind of job. Read the one that matches the room, then call or ask for a visit.
+      A quote is written after we see the bathroom, not from this list alone.
+    </p>
+  </header>
+  <section class="section wrap">
+    <div class="card-grid">
+      {
+        services.map((service) => (
+          <article class="plain-card">
+            <h2>{service.name}</h2>
+            <p>{service.short}</p>
+            <p>{service.indexNote}</p>
+            <p>
+              <a href={`/services/${service.slug}/`}>Read the {service.name.toLowerCase()} page</a>
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+  <div class="wrap">
+    <QuoteForm pagePath="/services/" />
+  </div>
+</Base>

@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import { business } from "../data/business";
+
+const title = "Quote request received | NM Bath Upgrades";
+const description = "Your bathroom quote request was sent to NM Bath Upgrades in Aberdeen, SD. The shop will follow up.";
+---
+
+<Base title={title} description={description} path="/quote-received/" noindex>
+  <header class="page-hero wrap">
+    <p class="kicker">Quote</p>
+    <h1>We have the request</h1>
+    <p class="lede">
+      If the form went through, the shop has your note. If you do not hear back, call {business.phoneDisplay} and
+      tell us the town and the bathroom.
+    </p>
+    <p class="actions">
+      <a class="btn btn-primary" href={`tel:${business.phoneTel}`}>Call {business.phoneDisplay}</a>
+      <a class="btn btn-ghost" href="/">Back to the home page</a>
+    </p>
+  </header>
+</Base>

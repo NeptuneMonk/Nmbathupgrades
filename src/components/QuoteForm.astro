@@ -1,0 +1,133 @@
+---
+import { areas } from "../data/areas";
+import { business } from "../data/business";
+import { quoteFormAction } from "../data/quote";
+import { services } from "../data/services";
+import { resolveQuoteForm } from "../lib/quote-form";
+
+interface Props {
+  preselectService?: string;
+  preselectTown?: string;
+  pagePath: string;
+}
+
+const { preselectService, preselectTown, pagePath } = Astro.props;
+const quote = resolveQuoteForm(quoteFormAction, `${business.url}/quote-received/`);
+const serviceName = services.find((service) => service.slug === preselectService)?.name;
+const townName = areas.find((area) => area.slug === preselectTown)?.name;
+---
+
+<section class="section" id="quote">
+  <div class="quote-card">
+    <p class="kicker">Free quote</p>
+    <h2>Ask for a look at the bathroom</h2>
+    {
+      quote.configured ? (
+        <>
+          <p>
+            Tell us the town and the work. The shop reads what you send. This form does not take payment. Or call{" "}
+            <a href={`tel:${business.phoneTel}`}>{business.phoneDisplay}</a>.
+          </p>
+          <form
+            class="form"
+            data-quote-form
+            method="POST"
+            action={quote.action}
+            accept-charset="UTF-8"
+          >
+            <div class="hp" aria-hidden="true">
+              <label>
+                Leave this field empty
+                {quote.honeypot.kind === "checkbox" ? (
+                  <input type="checkbox" name={quote.honeypot.name} tabindex="-1" autocomplete="off" data-honeypot />
+                ) : (
+                  <input type="text" name={quote.honeypot.name} tabindex="-1" autocomplete="off" data-honeypot />
+                )}
+              </label>
+            </div>
+            {quote.hiddenFields.map((field) => (
+              <input type="hidden" name={field.name} value={field.value} />
+            ))}
+            <input type="hidden" name="form_page" value={pagePath} />
+            <div class="form-grid">
+              <label>
+                <span>Name</span>
+                <input name="name" autocomplete="name" required maxlength="80" />
+              </label>
+              <label>
+                <span>Phone</span>
+                <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="32" />
+              </label>
+              <label>
+                <span>Email</span>
+                <input name="email" type="email" autocomplete="email" maxlength="120" />
+              </label>
+              <label>
+                <span>How should we reply?</span>
+                <select name="contact_method">
+                  <option value="Either" selected>Either phone or email</option>
+                  <option value="Phone">Phone</option>
+                  <option value="Email">Email</option>
+                </select>
+              </label>
+              <label>
+                <span>Town</span>
+                <select name="town" required>
+                  <option value="" disabled selected={!townName}>
+                    Choose a town
+                  </option>
+                  {areas.map((area) => (
+                    <option value={`${area.name}, SD`} selected={area.name === townName}>
+                      {area.name}, SD
+                    </option>
+                  ))}
+                  <option value="Other / not listed">Other / not listed</option>
+                </select>
+              </label>
+              <label>
+                <span>Work</span>
+                <select name="service" required>
+                  <option value="" disabled selected={!serviceName}>
+                    Choose a service
+                  </option>
+                  {services.map((service) => (
+                    <option value={service.name} selected={service.name === serviceName}>
+                      {service.name}
+                    </option>
+                  ))}
+                  <option value="Not sure yet">Not sure yet</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              <span>What should we know about the room?</span>
+              <textarea
+                name="message"
+                maxlength="2000"
+                placeholder="What is there now, and what you want changed."
+              />
+            </label>
+            <p class="actions">
+              <button class="btn btn-primary" type="submit">Request a free quote</button>
+            </p>
+            <p class="form-note">
+              We use this to reply about the project. <a href="/privacy/">Privacy</a>.
+            </p>
+          </form>
+        </>
+      ) : (
+        <>
+          <p>
+            Call <a href={`tel:${business.phoneTel}`}>{business.phoneDisplay}</a> and ask for a look at the bathroom.
+            Have the town ready, and say whether you want a shower, a vanity, tile, or the whole room looked at.
+            We set a time to see it before any work is priced.
+          </p>
+          <p class="actions">
+            <a class="btn btn-primary" href={`tel:${business.phoneTel}`}>Call {business.phoneDisplay}</a>
+          </p>
+          <p class="form-note">The phone is the direct line. The shop reads quote requests that come in that way.</p>
+        </>
+      )
+    }
+  </div>
+</section>

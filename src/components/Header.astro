@@ -1,0 +1,54 @@
+---
+import { business } from "../data/business";
+
+interface Props {
+  path: string;
+}
+
+const { path } = Astro.props;
+
+const links = [
+  { href: "/services/", label: "Services" },
+  { href: "/service-areas/", label: "Areas" },
+  { href: "/gallery/", label: "Gallery" },
+  { href: "/reviews/", label: "Reviews" },
+  { href: "/about/", label: "About" },
+  { href: "/contact/", label: "Free quote" },
+];
+
+function current(href: string): boolean {
+  if (href === "/service-areas/") return path.startsWith("/service-areas");
+  if (href === "/services/") return path.startsWith("/services");
+  return path === href || path === href.slice(0, -1);
+}
+---
+
+<div class="utility">
+  <div class="wrap utility-inner">
+    <span>{business.street}, {business.city}, {business.region} {business.postalCode}</span>
+    <a href={`tel:${business.phoneTel}`}>{business.phoneDisplay}</a>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="NM Bath Upgrades, home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="#1a3f38"></rect>
+        <text x="16" y="21.5" text-anchor="middle" fill="#f3eee4" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-weight="700">NM</text>
+      </svg>
+      <span>
+        <p class="brand-name">NM Bath Upgrades</p>
+        <p class="brand-legal">Aberdeen, South Dakota</p>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      {
+        links.map((link) => (
+          <a href={link.href} aria-current={current(link.href) ? "page" : undefined}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

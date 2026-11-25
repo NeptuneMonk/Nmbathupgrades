@@ -1,0 +1,63 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import QuoteForm from "../components/QuoteForm.astro";
+import { addressLine, business, mapsUrl } from "../data/business";
+import { breadcrumbNode } from "../lib/schema";
+
+const title = "Free Bathroom Quote in Aberdeen, SD | NM Bath Upgrades";
+const description =
+  "Request a free bathroom quote in Aberdeen, SD. Call NM Bath Upgrades at (605) 290-6399 or write from the contact page. Shop: 409 S Dakota St.";
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Free quote", path: "/contact/" },
+];
+---
+
+<Base title={title} description={description} path="/contact/" quoteHref="#quote" extraSchema={[breadcrumbNode(crumbs)]}>
+  <header class="page-hero wrap">
+    <Breadcrumbs items={crumbs} />
+    <p class="kicker">Contact</p>
+    <h1>Request a free quote</h1>
+    <p class="lede">
+      Call {business.phoneDisplay}. We look at the bathroom before pricing the work.
+    </p>
+  </header>
+  <section class="section wrap split">
+    <article class="shop-card">
+      <h2>Shop</h2>
+      <address>
+        <strong>{business.name}</strong><br />
+        {business.dbaLine}<br />
+        <a href={mapsUrl}>{addressLine}</a><br />
+        <a href={`tel:${business.phoneTel}`}>{business.phoneDisplay}</a>
+      </address>
+      {
+        business.hours ? (
+          <ul>
+            {business.hours.lines.map((line) => (
+              <li>{line}</li>
+            ))}
+          </ul>
+        ) : (
+          <p>Call to set a time. Public hours are not listed yet.</p>
+        )
+      }
+      <p>
+        <a href={business.facebookPage}>Facebook</a>
+      </p>
+    </article>
+    <article class="plain-card">
+      <h2>Have this ready</h2>
+      <ul class="included">
+        <li>The town, and whether the house is in town or outside it</li>
+        <li>Shower, vanity, tile, a full remodel, or you are not sure</li>
+        <li>A phone number that gets answered</li>
+        <li>Whether this is the only bathroom</li>
+      </ul>
+    </article>
+  </section>
+  <div class="wrap">
+    <QuoteForm pagePath="/contact/" />
+  </div>
+</Base>

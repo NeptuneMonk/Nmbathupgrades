@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string;
+  note: string;
+}
+
+const { title, note } = Astro.props;
+---
+
+<!-- TODO(owner): swap this placeholder for a real project photo. -->
+<figure class="placeholder">
+  <div class="placeholder-frame" role="img" aria-label={`Placeholder. No project photo yet for ${title}.`}>
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <rect x="36" y="36" width="248" height="128" fill="none" stroke="#1a3f38" stroke-width="3"></rect>
+      <path d="M36 164h248" stroke="#8a3d1d" stroke-width="6"></path>
+      <path d="M160 58c18 16 18 32 0 48" fill="none" stroke="#1a3f38" stroke-width="3" stroke-linecap="round"></path>
+      <circle cx="160" cy="52" r="5" fill="#8a3d1d"></circle>
+    </svg>
+    <span class="placeholder-flag">Photo needed</span>
+  </div>
+  <figcaption>
+    <strong>{title}</strong>
+    <span>{note}</span>
+  </figcaption>
+</figure>

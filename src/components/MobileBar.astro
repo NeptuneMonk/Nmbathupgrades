@@ -1,0 +1,14 @@
+---
+import { business } from "../data/business";
+
+interface Props {
+  quoteHref?: string;
+}
+
+const { quoteHref = "/contact/" } = Astro.props;
+---
+
+<div class="mobile-bar">
+  <a class="btn btn-light" href={`tel:${business.phoneTel}`}>Call</a>
+  <a class="btn btn-primary" href={quoteHref}>Free quote</a>
+</div>

@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import Placeholder from "../components/Placeholder.astro";
+import { gallerySlots } from "../data/gallery";
+import { breadcrumbNode } from "../lib/schema";
+
+const title = "Bathroom Project Gallery | NM Bath Upgrades";
+const description =
+  "Project photos for NM Bath Upgrades in Aberdeen, SD will be posted here by the shop. No stock photos stand in for finished work.";
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Gallery", path: "/gallery/" },
+];
+---
+
+<Base title={title} description={description} path="/gallery/" extraSchema={[breadcrumbNode(crumbs)]}>
+  <header class="page-hero wrap">
+    <Breadcrumbs items={crumbs} />
+    <p class="kicker">Gallery</p>
+    <h1>Project photos, when the shop adds them</h1>
+    <p class="lede">
+      The frames below are empty on purpose. Each one says which photo belongs there. They are not pictures of finished bathrooms.
+    </p>
+  </header>
+  <!-- TODO(owner): Replace placeholder slots in src/data/gallery.ts with real project photos. -->
+  <section class="section wrap gallery-grid">
+    {
+      gallerySlots.map((slot) =>
+        slot.src ? (
+          <figure class="shot">
+            <img src={slot.src} alt={slot.alt ?? slot.title} width={slot.width ?? 1200} height={slot.height ?? 900} />
+            <figcaption>{slot.title}</figcaption>
+          </figure>
+        ) : (
+          <Placeholder title={slot.title} note={slot.note} />
+        ),
+      )
+    }
+  </section>
+</Base>

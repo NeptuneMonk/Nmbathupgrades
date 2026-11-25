@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { addressLine, business } from "../data/business";
+import { breadcrumbNode } from "../lib/schema";
+
+const title = "Privacy | NM Bath Upgrades";
+const description =
+  "How NM Bath Upgrades handles a quote request. The shop is NM Construction LLC at 409 S Dakota St, Aberdeen, SD 57401.";
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Privacy", path: "/privacy/" },
+];
+---
+
+<Base title={title} description={description} path="/privacy/" extraSchema={[breadcrumbNode(crumbs)]}>
+  <header class="page-hero wrap">
+    <Breadcrumbs items={crumbs} />
+    <h1>Privacy</h1>
+  </header>
+  <article class="section wrap prose">
+    <p>
+      {business.name} is {business.legalName}, {addressLine}. Call {business.phoneDisplay} if you want a quote request deleted
+      or corrected.
+    </p>
+    <h2>The quote form</h2>
+    <p>
+      When the form is connected, it asks for your name, phone, email, town, the kind of work, how you want a reply,
+      and a note about the room. It also sends the page you were on. A hidden field is there to catch automated spam.
+      Leave it blank.
+    </p>
+    <p>
+      The form posts to the service named in the site setting (Formspree, Basin, or Web3Forms). That service delivers
+      the message to the shop. Until an endpoint is set, the pages ask you to call, and this site does not store a quote form.
+    </p>
+    <h2>What this site does not do</h2>
+    <p>
+      There is no account, no payment form, and no advertising tracker. The site is hosted on GitHub Pages, so GitHub
+      processes the connection the way a host does. Calling the shop happens on your phone, outside this website.
+    </p>
+  </article>
+</Base>
