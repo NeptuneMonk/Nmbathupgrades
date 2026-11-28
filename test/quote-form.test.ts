@@ -4,9 +4,25 @@ import { areas } from "../src/data/areas.ts";
 import { services } from "../src/data/services.ts";
 import { business } from "../src/data/business.ts";
 import { reviews } from "../src/data/reviews.ts";
+import { quoteFormAction, quoteRecipientEmail } from "../src/data/quote.ts";
 import { resolveQuoteForm } from "../src/lib/quote-form.ts";
 
 const thanks = "https://nmbathupgrades.com/quote-received/";
+
+test("quote requests go to the configured inbox through FormSubmit", () => {
+  assert.equal(quoteRecipientEmail, "thismonkeybuilds@gmail.com");
+  assert.equal(quoteFormAction, `https://formsubmit.co/${quoteRecipientEmail}`);
+  const quote = resolveQuoteForm(quoteFormAction, thanks);
+  assert.equal(quote.configured, true);
+  assert.equal(quote.provider, "formsubmit");
+  assert.equal(quote.honeypot.name, "_honey");
+  assert.equal(quote.honeypot.kind, "text");
+  const fields = Object.fromEntries(quote.hiddenFields.map((field) => [field.name, field.value]));
+  assert.equal(fields._subject, "New quote request - nmbathupgrades.com");
+  assert.equal(fields._template, "table");
+  assert.equal(fields._captcha, "false");
+  assert.equal(fields._next, thanks);
+});
 
 test("empty endpoint keeps the form offline", () => {
   const quote = resolveQuoteForm("  ", thanks);

@@ -109,6 +109,7 @@ const townName = areas.find((area) => area.slug === preselectTown)?.name;
             </label>
             <p class="actions">
               <button class="btn btn-primary" type="submit">Request a free quote</button>
+              <a class="btn btn-ghost" href={`tel:${business.phoneTel}`}>Call {business.phoneDisplay}</a>
             </p>
             <p class="form-note">
               We use this to reply about the project. <a href="/privacy/">Privacy</a>.

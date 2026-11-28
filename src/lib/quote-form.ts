@@ -1,4 +1,4 @@
-export type QuoteProvider = "formspree" | "web3forms" | "basin" | "other";
+export type QuoteProvider = "formsubmit" | "formspree" | "web3forms" | "basin" | "other";
 
 export type QuoteHoneypot = {
   name: string;
@@ -45,6 +45,21 @@ export function resolveQuoteForm(raw: string, thanksUrl: string): ResolvedQuoteF
   }
 
   const host = hostname(url);
+  if (host === "formsubmit.co") {
+    return {
+      configured: true,
+      action: `${url.origin}${url.pathname}`,
+      provider: "formsubmit",
+      honeypot: { name: "_honey", kind: "text" },
+      hiddenFields: [
+        { name: "_subject", value: "New quote request - nmbathupgrades.com" },
+        { name: "_template", value: "table" },
+        { name: "_captcha", value: "false" },
+        { name: "_next", value: thanksUrl },
+      ],
+    };
+  }
+
   if (host === "formspree.io") {
     return {
       configured: true,

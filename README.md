@@ -40,9 +40,13 @@ npm run preview
 
 ## Quote form
 
-`src/data/quote.ts` has one setting, `quoteFormAction`. Leave it as `""` until you have an endpoint. The pages then show the phone number instead of a form that cannot send.
+Quote requests go through [FormSubmit](https://formsubmit.co/). The only setting to change is `quoteRecipientEmail` in `src/data/quote.ts`. It is `thismonkeybuilds@gmail.com` for now. The form posts to `https://formsubmit.co/` plus that value. Swap the constant for an `@nmbathupgrades.com` address later, then rebuild.
 
-Paste exactly one https URL, then rebuild and deploy:
+The first live submission sends a FormSubmit activation email to that inbox. Open it and click the confirm link once. Until that click, FormSubmit will not deliver the request. After activation, FormSubmit can give you a random alias. Put that alias in `quoteRecipientEmail` in place of the real address so the public form action no longer shows the inbox.
+
+The form also sends a hidden honeypot named `_honey` (not tab-focusable). FormSubmit drops the submission if that field is filled. A successful post returns to `https://nmbathupgrades.com/quote-received/`. The phone number stays next to the form.
+
+To use another service instead, set `quoteRecipientEmail` to `""` and set `quoteFormActionOverride` to one URL:
 
 | Service | Value |
 | --- | --- |
@@ -50,18 +54,7 @@ Paste exactly one https URL, then rebuild and deploy:
 | Basin | `https://usebasin.com/f/xxxxxxxx` |
 | Web3Forms | `https://api.web3forms.com/submit?access_key=YOUR_ACCESS_KEY` |
 
-The form posts straight to that URL. No server runs in this repo.
-
-Spam protection is a honeypot the provider checks:
-
-- Formspree and Basin use a text field named `_gotcha`. Basin documents that name as the basic honeypot. A custom honeypot name in Basin is a paid setting, so leave Basin on `_gotcha` unless you change both sides.
-- Web3Forms uses a checkbox named `botcheck`.
-
-People do not see the field. If a bot fills it, the provider drops the submission. `public/quote.js` also stops the browser from sending a filled honeypot.
-
-Formspree and Web3Forms redirect to `https://nmbathupgrades.com/quote-received/` after a successful post. In Basin, set the form's redirect URL to that same address in the Basin dashboard. Basin does not take a redirect from a hidden field on the free honeypot setup this site uses.
-
-These endpoint URLs are public in the page HTML. That is how these services work. Do not put a mailbox password or a private API secret in `quote.ts`.
+Formspree and Basin use a honeypot named `_gotcha`. Web3Forms uses a checkbox named `botcheck`. Formspree and Web3Forms also redirect to the quote-received page. In Basin, set that redirect in the Basin dashboard. These endpoints are public in the page HTML. Do not put a mailbox password in `quote.ts`.
 
 ## Placeholders to fill before launch
 
@@ -69,7 +62,7 @@ Approved project photos, the NM logo, the tub-to-shower walk-through, and the Ci
 
 Still open:
 
-- [ ] Paste the quote endpoint in `src/data/quote.ts`. Until then the pages ask people to call.
+- [ ] Open the first FormSubmit activation email at the quote inbox and click the confirm link once.
 - [ ] Add public hours in `src/data/business.ts` (`hours`) if you want them shown.
 - [ ] Add `licenseNumber` only if you want that exact number displayed.
 - [ ] In Basin only: set the success redirect to `https://nmbathupgrades.com/quote-received/`.
