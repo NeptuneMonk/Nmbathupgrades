@@ -24,56 +24,26 @@ def font(path: str, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(path, size)
 
 
-def logo_on_pine(size: int) -> Image.Image:
-    """Place the real diamond mark on the brand color, padded so it stays clear."""
-    canvas = Image.new("RGB", (size, size), PINE)
+def logo_mark(size: int, background: tuple[int, int, int] | None = None) -> Image.Image:
+    """The red NM diamond only. Transparent unless a solid background is required."""
     logo = Image.open(LOGO).convert("RGBA")
     logo = logo.crop(logo.getbbox())
-    pad = max(1, round(size * 0.12))
+    # A hair of padding so the diamond points are not clipped. The mark still fills the tile.
+    pad = 1 if size <= 32 else max(2, round(size * 0.03))
     target = size - pad * 2
-    logo.thumbnail((target, target), Image.Resampling.LANCZOS)
+    scale = target / max(logo.width, logo.height)
+    logo = logo.resize(
+        (max(1, round(logo.width * scale)), max(1, round(logo.height * scale))),
+        Image.Resampling.LANCZOS,
+    )
+    if background is None:
+        canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    else:
+        canvas = Image.new("RGB", (size, size), background)
     x = (size - logo.width) // 2
     y = (size - logo.height) // 2
     canvas.paste(logo, (x, y), logo)
     return canvas
-
-
-def monogram(size: int = 16) -> Image.Image:
-    """Pixel NM on the brand color. The diamond letters turn to mush at 16px."""
-    image = Image.new("RGB", (size, size), PINE)
-    pixels = image.load()
-    n = [
-        "1001",
-        "1101",
-        "1011",
-        "1001",
-        "1001",
-        "1001",
-        "1001",
-    ]
-    m = [
-        "10001",
-        "11011",
-        "10101",
-        "10001",
-        "10001",
-        "10001",
-        "10001",
-    ]
-    origin_y = (size - len(n)) // 2
-    gap = 1
-    total = len(n[0]) + gap + len(m[0])
-    origin_x = (size - total) // 2
-    for y, row in enumerate(n):
-        for x, bit in enumerate(row):
-            if bit == "1":
-                pixels[origin_x + x, origin_y + y] = CREAM
-    mx = origin_x + len(n[0]) + gap
-    for y, row in enumerate(m):
-        for x, bit in enumerate(row):
-            if bit == "1":
-                pixels[mx + x, origin_y + y] = CREAM
-    return image
 
 
 def save_ico(path: Path, images: list[Image.Image]) -> None:
@@ -96,22 +66,26 @@ def save_ico(path: Path, images: list[Image.Image]) -> None:
 
 
 def icons() -> None:
-    # 16px keeps the letters readable. Larger sizes use the real logo file.
-    small = monogram(16)
-    mark32 = logo_on_pine(32)
-    mark48 = logo_on_pine(48)
+    mark16 = logo_mark(16)
+    mark32 = logo_mark(32)
+    mark48 = logo_mark(48)
     mark32.save(ROOT / "favicon-32.png", optimize=True)
-    logo_on_pine(180).save(ROOT / "apple-touch-icon.png", optimize=True)
-    logo_on_pine(192).save(ROOT / "icon-192.png", optimize=True)
-    logo_on_pine(512).save(ROOT / "icon-512.png", optimize=True)
-    save_ico(ROOT / "favicon.ico", [small, mark32, mark48])
+    # iOS ignores transparency and would show black. The diamond sits on white there.
+    logo_mark(180, (255, 255, 255)).save(ROOT / "apple-touch-icon.png", optimize=True)
+    logo_mark(192).save(ROOT / "icon-192.png", optimize=True)
+    logo_mark(512).save(ROOT / "icon-512.png", optimize=True)
+    save_ico(ROOT / "favicon.ico", [mark16, mark32, mark48])
 
 
 def favicon_svg() -> None:
-    # Large letters, not the diamond. A tab icon is about 16px, and the diamond letters do not hold up there.
-    svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#1a3f38"/>
-  <text x="16" y="22" text-anchor="middle" fill="#f3eee4" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700">NM</text>
+    import base64
+
+    master = logo_mark(128)
+    buffer = io.BytesIO()
+    master.save(buffer, format="PNG", optimize=True)
+    encoded = base64.b64encode(buffer.getvalue()).decode("ascii")
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <image width="32" height="32" href="data:image/png;base64,{encoded}"/>
 </svg>
 """
     (ROOT / "favicon.svg").write_text(svg)
