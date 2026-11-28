@@ -13,10 +13,27 @@ interface Props {
   noindex?: boolean;
   extraSchema?: Record<string, unknown>[];
   quoteHref?: string;
+  /** Absolute URL or site path. Pages without their own image use the default card. */
+  image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
 }
 
-const { title, description, path, noindex = false, extraSchema = [], quoteHref = "/contact/" } = Astro.props;
+const {
+  title,
+  description,
+  path,
+  noindex = false,
+  extraSchema = [],
+  quoteHref = "/contact/",
+  image = "/og-image.jpg",
+  imageAlt = "NM Bath Upgrades: a tan walk-in shower with a solid bench, serving Aberdeen and northeast South Dakota",
+  imageWidth = 1200,
+  imageHeight = 630,
+} = Astro.props;
 const canonical = path === "/" ? `${business.url}/` : `${business.url}${path.endsWith("/") ? path : `${path}/`}`;
+const imageUrl = image.startsWith("http") ? image : `${business.url}${image.startsWith("/") ? image : `/${image}`}`;
 const graph = jsonLd([businessNode(), webPageNode(title, description, path), ...extraSchema]);
 ---
 
@@ -38,16 +55,20 @@ const graph = jsonLd([businessNode(), webPageNode(title, description, path), ...
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={`${business.url}/og.png`} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="NM Bath Upgrades, bathroom remodeling in Aberdeen, South Dakota" />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content={String(imageWidth)} />
+    <meta property="og:image:height" content={String(imageHeight)} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`${business.url}/og.png`} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <script type="application/ld+json" set:html={graph} is:inline />

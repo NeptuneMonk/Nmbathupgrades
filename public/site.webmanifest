@@ -3,9 +3,21 @@
   "short_name": "NM Bath",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#f3eee4",
+  "background_color": "#1a3f38",
   "theme_color": "#1a3f38",
   "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "/apple-touch-icon.png",
       "sizes": "180x180",

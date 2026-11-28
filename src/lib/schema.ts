@@ -14,7 +14,7 @@ export function businessNode(): Record<string, unknown> {
     url: `${business.url}/`,
     telephone: business.phoneSchema,
     email: business.email,
-    image: `${business.url}/og.png`,
+    image: `${business.url}/og-image.jpg`,
     description: `${business.dbaLine} ${business.serviceAreaLead}, ${business.serviceAreaCoverage}.`,
     address: {
       "@type": "PostalAddress",

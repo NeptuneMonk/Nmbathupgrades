@@ -49,8 +49,27 @@ for (const file of files) {
   const canonical = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1] ?? "";
   if (!canonical.startsWith("https://nmbathupgrades.com")) fail(file, "canonical is not the production origin");
 
+  if (!html.includes('property="og:type"')) fail(file, "missing og:type");
+  if (!html.includes('property="og:site_name"')) fail(file, "missing og:site_name");
   if (!html.includes('property="og:title"')) fail(file, "missing og:title");
-  if (!html.includes('property="og:image"')) fail(file, "missing og:image");
+  if (!html.includes('property="og:description"')) fail(file, "missing og:description");
+  if (!html.includes(`property="og:url" content="${canonical}"`)) fail(file, "og:url does not match canonical");
+  if (!html.includes('property="og:image" content="https://nmbathupgrades.com/og-image.jpg"')) {
+    fail(file, "missing default og:image");
+  }
+  if (!html.includes('property="og:image:width" content="1200"')) fail(file, "missing og:image:width");
+  if (!html.includes('property="og:image:height" content="630"')) fail(file, "missing og:image:height");
+  if (!html.includes('property="og:image:alt"')) fail(file, "missing og:image:alt");
+  if (!html.includes('name="twitter:card" content="summary_large_image"')) fail(file, "missing twitter card");
+  if (!html.includes('name="twitter:title"')) fail(file, "missing twitter:title");
+  if (!html.includes('name="twitter:description"')) fail(file, "missing twitter:description");
+  if (!html.includes('name="twitter:image" content="https://nmbathupgrades.com/og-image.jpg"')) {
+    fail(file, "missing twitter:image");
+  }
+  if (!html.includes('rel="icon" href="/favicon.ico"')) fail(file, "missing favicon.ico");
+  if (!html.includes('rel="icon" href="/favicon.svg"')) fail(file, "missing favicon.svg");
+  if (!html.includes('rel="apple-touch-icon" href="/apple-touch-icon.png"')) fail(file, "missing apple touch icon");
+  if (!html.includes('rel="manifest" href="/site.webmanifest"')) fail(file, "missing web manifest");
   if (!html.includes("HomeAndConstructionBusiness")) fail(file, "missing HomeAndConstructionBusiness");
   if (!html.includes("LocalBusiness")) fail(file, "missing LocalBusiness");
   if (!html.includes("tel:+16052906399")) fail(file, "missing tel:+16052906399");
@@ -86,6 +105,27 @@ for (const file of files) {
     if (lower.includes(phrase)) fail(file, `banned phrase: ${phrase}`);
   }
 }
+
+for (const asset of [
+  "favicon.ico",
+  "favicon.svg",
+  "favicon-32.png",
+  "apple-touch-icon.png",
+  "icon-192.png",
+  "icon-512.png",
+  "og-image.jpg",
+  "site.webmanifest",
+]) {
+  try {
+    await readFile(path.join(root, asset));
+  } catch {
+    failures.push(`missing ${asset}`);
+  }
+}
+
+const manifest = JSON.parse(await readFile(path.join(root, "site.webmanifest"), "utf8"));
+if (manifest.name !== "NM Bath Upgrades") failures.push(`manifest name is ${JSON.stringify(manifest.name)}`);
+if (manifest.theme_color !== "#1a3f38") failures.push(`manifest theme_color is ${JSON.stringify(manifest.theme_color)}`);
 
 const cname = (await readFile(path.join(root, "CNAME"), "utf8")).trim();
 if (cname !== "nmbathupgrades.com") failures.push(`CNAME is ${JSON.stringify(cname)}`);
