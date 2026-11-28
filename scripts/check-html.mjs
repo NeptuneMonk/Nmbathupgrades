@@ -66,10 +66,10 @@ for (const file of files) {
   if (!html.includes('name="twitter:image" content="https://nmbathupgrades.com/og-image.jpg"')) {
     fail(file, "missing twitter:image");
   }
-  if (!html.includes('rel="icon" href="/favicon.ico"')) fail(file, "missing favicon.ico");
-  if (!html.includes('rel="icon" href="/favicon.svg"')) fail(file, "missing favicon.svg");
-  if (!html.includes('rel="apple-touch-icon" href="/apple-touch-icon.png"')) fail(file, "missing apple touch icon");
-  if (!html.includes('rel="manifest" href="/site.webmanifest"')) fail(file, "missing web manifest");
+  if (!html.includes('rel="icon" href="/favicon.ico?v=2"')) fail(file, "missing favicon.ico");
+  if (!html.includes('rel="icon" href="/favicon.svg?v=2"')) fail(file, "missing favicon.svg");
+  if (!html.includes('rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"')) fail(file, "missing apple touch icon");
+  if (!html.includes('rel="manifest" href="/site.webmanifest?v=2"')) fail(file, "missing web manifest");
   if (!html.includes("HomeAndConstructionBusiness")) fail(file, "missing HomeAndConstructionBusiness");
   if (!html.includes("LocalBusiness")) fail(file, "missing LocalBusiness");
   if (!html.includes("tel:+16052906399")) fail(file, "missing tel:+16052906399");
