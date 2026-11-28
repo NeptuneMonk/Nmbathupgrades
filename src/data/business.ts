@@ -18,6 +18,7 @@ export const business = {
   phoneDisplay: "(605) 290-6399",
   phoneTel: "+16052906399",
   phoneSchema: "+16052906399",
+  email: "info@nmbathupgrades.com",
   city: "Aberdeen",
   region: "SD",
   regionName: "South Dakota",

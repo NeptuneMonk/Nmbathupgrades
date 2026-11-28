@@ -1,10 +1,11 @@
 /**
  * Where quote requests are delivered.
  *
- * Change this one address to retarget the form. It can be a normal inbox
- * now and an @nmbathupgrades.com address later. After FormSubmit activates
- * the inbox, you can replace it with FormSubmit's random alias so the
- * public form no longer shows the real address.
+ * Change this one address to retarget the form. It is the delivery target
+ * only. The public address is business.email. Do not print this inbox in
+ * page text or JSON-LD. After FormSubmit activates the inbox, you can
+ * replace it with FormSubmit's random alias so the form action no longer
+ * shows the real address.
  *
  * The form posts to https://formsubmit.co/<this value>.
  * Leave it empty only if you set quoteFormAction to a Formspree, Basin,

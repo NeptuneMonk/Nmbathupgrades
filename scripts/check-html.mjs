@@ -55,6 +55,18 @@ for (const file of files) {
   if (!html.includes("LocalBusiness")) fail(file, "missing LocalBusiness");
   if (!html.includes("tel:+16052906399")) fail(file, "missing tel:+16052906399");
   if (!html.includes("(605) 290-6399")) fail(file, "missing visible phone");
+  const publicEmail = "info@nmbathupgrades.com";
+  if (!html.includes(`mailto:${publicEmail}`)) fail(file, "missing public email mailto");
+  const jsonLdBlocks = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter((match) =>
+    match[1].includes("application/ld+json"),
+  );
+  if (jsonLdBlocks.length === 0) fail(file, "missing JSON-LD");
+  for (const match of jsonLdBlocks) {
+    if (!match[2].includes(`"email":"${publicEmail}"`)) fail(file, "JSON-LD email is not the public address");
+    if (match[2].includes("thismonkeybuilds@gmail.com")) fail(file, "form inbox is in JSON-LD");
+  }
+  const visible = html.replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<[^>]+>/g, " ");
+  if (visible.includes("thismonkeybuilds@gmail.com")) fail(file, "form inbox is in visible page text");
   if (!html.includes("NM Bath Upgrades is a DBA of Neptune Monkey LLC")) {
     fail(file, "missing exact DBA line");
   }

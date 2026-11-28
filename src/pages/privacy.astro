@@ -20,8 +20,7 @@ const crumbs = [
   </header>
   <article class="section wrap prose">
     <p>
-      {business.name} is {business.legalName}, based in {publicPlace}. Call {business.phoneDisplay} if you want a quote request deleted
-      or corrected.
+      {business.name} is {business.legalName}, based in {publicPlace}. Call {business.phoneDisplay} or email <a href={`mailto:${business.email}`}>{business.email}</a> if you want a quote request deleted or corrected.
     </p>
     <h2>The quote form</h2>
     <p>

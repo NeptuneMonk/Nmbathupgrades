@@ -13,6 +13,7 @@ export function businessNode(): Record<string, unknown> {
     alternateName: business.alternateName,
     url: `${business.url}/`,
     telephone: business.phoneSchema,
+    email: business.email,
     image: `${business.url}/og.png`,
     description: `${business.dbaLine} ${business.serviceAreaLead}, ${business.serviceAreaCoverage}.`,
     address: {

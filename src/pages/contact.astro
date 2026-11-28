@@ -32,7 +32,8 @@ const crumbs = [
         <strong>{business.name}</strong><br />
         {business.dbaLine}<br />
         {publicPlace}<br />
-        <a href={`tel:${business.phoneTel}`}>{business.phoneDisplay}</a>
+        <a href={`tel:${business.phoneTel}`}>{business.phoneDisplay}</a><br />
+        <a href={`mailto:${business.email}`}>{business.email}</a>
       </address>
       {
         business.hours ? (

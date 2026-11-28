@@ -24,6 +24,12 @@ test("quote requests go to the configured inbox through FormSubmit", () => {
   assert.equal(fields._next, thanks);
 });
 
+test("the public email is info@nmbathupgrades.com, not the form inbox", () => {
+  assert.equal(business.email, "info@nmbathupgrades.com");
+  assert.notEqual(business.email, quoteRecipientEmail);
+  assert.doesNotMatch(JSON.stringify(business), /thismonkeybuilds@gmail\.com/);
+});
+
 test("empty endpoint keeps the form offline", () => {
   const quote = resolveQuoteForm("  ", thanks);
   assert.equal(quote.configured, false);

@@ -29,7 +29,7 @@ npm run preview
 
 | What | File |
 | --- | --- |
-| Name, address, phone, Facebook | `src/data/business.ts` |
+| Name, phone, email, Facebook | `src/data/business.ts` |
 | Town list | `src/data/areas.ts` |
 | Services | `src/data/services.ts` |
 | Quote form endpoint | `src/data/quote.ts` |
@@ -40,7 +40,7 @@ npm run preview
 
 ## Quote form
 
-Quote requests go through [FormSubmit](https://formsubmit.co/). The only setting to change is `quoteRecipientEmail` in `src/data/quote.ts`. It is `thismonkeybuilds@gmail.com` for now. The form posts to `https://formsubmit.co/` plus that value. Swap the constant for an `@nmbathupgrades.com` address later, then rebuild.
+Quote requests go through [FormSubmit](https://formsubmit.co/). The only setting to change is `quoteRecipientEmail` in `src/data/quote.ts`. That value is the form's delivery target, not the public email. The form posts to `https://formsubmit.co/` plus that value. The address on the site is `email` in `src/data/business.ts`.
 
 The first live submission sends a FormSubmit activation email to that inbox. Open it and click the confirm link once. Until that click, FormSubmit will not deliver the request. After activation, FormSubmit can give you a random alias. Put that alias in `quoteRecipientEmail` in place of the real address so the public form action no longer shows the inbox.
 
