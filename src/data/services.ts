@@ -85,7 +85,7 @@ export const services: Service[] = [
       "Walk-in describes the entry. It can be the result of a tub conversion or part of a larger remodel.",
     title: "Walk-in Showers in Aberdeen, SD | NM Bath Upgrades",
     description:
-      "Walk-in showers in Aberdeen, SD, including low curbs, seats, and handheld sprayers. Quoted by NM Bath Upgrades, a d/b/a of NM Construction LLC.",
+      "Walk-in showers in Aberdeen, SD, including low curbs, seats, and handheld sprayers. Quoted by NM Bath Upgrades, a DBA of NM Construction LLC.",
     h1: "Walk-in showers in Aberdeen",
     lead: "Walk-in, here, means you step into the shower instead of climbing over a tub wall. The entry might be a low curb or closer to flush. Which one is possible depends on the floor and the drain, and that is a site decision, not a catalog promise.",
     included: [

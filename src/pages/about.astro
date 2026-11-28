@@ -8,7 +8,7 @@ import { breadcrumbNode } from "../lib/schema";
 
 const title = "About NM Bath Upgrades | Aberdeen, SD";
 const description =
-  "NM Bath Upgrades is a d/b/a of NM Construction LLC in Aberdeen, SD. Call (605) 290-6399.";
+  "NM Bath Upgrades is a DBA of NM Construction LLC in Aberdeen and northeast South Dakota. Call (605) 290-6399.";
 const crumbs = [
   { name: "Home", path: "/" },
   { name: "About", path: "/about/" },
@@ -20,7 +20,7 @@ const crumbs = [
     <Breadcrumbs items={crumbs} />
     <p class="kicker">About the shop</p>
     <h1>NM Bath Upgrades, in Aberdeen</h1>
-    <p class="lede">{business.dbaLine} The bathroom work on this site is quoted from one address.</p>
+    <p class="lede">{business.dbaLine} The bathroom work on this site is quoted for {business.serviceArea}.</p>
   </header>
   <article class="section wrap prose">
     <h2>The name on the door</h2>
@@ -44,7 +44,7 @@ const crumbs = [
     </p>
     <h2>Towns</h2>
     <p>
-      Aberdeen is where the shop is. Quotes are also scheduled in {areas.filter((area) => area.slug !== "aberdeen").map((area) => area.name).join(", ")}.
+      The service area is {business.serviceArea}. Aberdeen is where the company is based. Quotes are also scheduled in {areas.filter((area) => area.slug !== "aberdeen").map((area) => area.name).join(", ")}.
       The <a href="/service-areas/">service-area pages</a> say how long each drive is, so a far town is not described like a neighbor.
     </p>
   </article>

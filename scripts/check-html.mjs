@@ -53,8 +53,13 @@ for (const file of files) {
   if (!html.includes('property="og:image"')) fail(file, "missing og:image");
   if (!html.includes("HomeAndConstructionBusiness")) fail(file, "missing HomeAndConstructionBusiness");
   if (!html.includes("LocalBusiness")) fail(file, "missing LocalBusiness");
-  if (!html.includes("+1-605-290-6399")) fail(file, "missing schema phone");
+  if (!html.includes("tel:+16052906399")) fail(file, "missing tel:+16052906399");
   if (!html.includes("(605) 290-6399")) fail(file, "missing visible phone");
+  if (!html.includes("NM Bath Upgrades is a DBA of NM Construction LLC")) {
+    fail(file, "missing exact DBA line");
+  }
+  if (/d\/b\/a/i.test(html)) fail(file, "use DBA, not d/b/a");
+  if (!html.includes('href="/contact/"')) fail(file, "missing Contact link");
   if (/409\s+S\s+Dakota|57401|streetAddress|postalCode/i.test(html)) {
     fail(file, "street address or ZIP is still published");
   }

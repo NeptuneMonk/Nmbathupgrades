@@ -1,5 +1,5 @@
 import { areas } from "../data/areas";
-import { business, publicPlace } from "../data/business";
+import { business } from "../data/business";
 import { services } from "../data/services";
 import type { Review } from "../data/reviews";
 import { pageUrl } from "./urls";
@@ -13,18 +13,21 @@ export function businessNode(): Record<string, unknown> {
     url: `${business.url}/`,
     telephone: business.phoneSchema,
     image: `${business.url}/og.png`,
-    description: `${business.dbaLine} Bathroom upgrades in ${publicPlace}.`,
+    description: `${business.dbaLine} Bathroom upgrades in ${business.serviceArea}.`,
     address: {
       "@type": "PostalAddress",
       addressLocality: business.city,
       addressRegion: business.region,
       addressCountry: business.country,
     },
-    areaServed: areas.map((area) => ({
-      "@type": "City",
-      name: area.name,
-      containedInPlace: { "@type": "AdministrativeArea", name: `${area.county}, South Dakota` },
-    })),
+    areaServed: [
+      { "@type": "AdministrativeArea", name: business.serviceArea },
+      ...areas.map((area) => ({
+        "@type": "City",
+        name: area.name,
+        containedInPlace: { "@type": "AdministrativeArea", name: `${area.county}, South Dakota` },
+      })),
+    ],
     sameAs: [business.facebookPage, business.facebookShare],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
