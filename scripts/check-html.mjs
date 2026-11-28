@@ -104,6 +104,7 @@ const required = [
   "service-areas/index.html",
   "service-areas/aberdeen/index.html",
   "service-areas/groton/index.html",
+  "service-areas/mina/index.html",
   "service-areas/warner/index.html",
   "service-areas/ipswich/index.html",
   "service-areas/redfield/index.html",
@@ -111,6 +112,8 @@ const required = [
   "service-areas/mobridge/index.html",
   "service-areas/britton/index.html",
   "service-areas/frederick/index.html",
+  "service-areas/sisseton/index.html",
+  "service-areas/watertown/index.html",
   "404.html",
 ];
 

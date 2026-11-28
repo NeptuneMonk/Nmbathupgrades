@@ -9,7 +9,11 @@ export const business = {
   legalName: "Neptune Monkey LLC",
   alternateName: "NM Construction",
   dbaLine: "NM Bath Upgrades is a DBA of Neptune Monkey LLC.",
-  serviceArea: "Aberdeen and northeast South Dakota",
+  serviceAreaLead: "Aberdeen and the surrounding area",
+  serviceAreaCoverage: "serving northeast South Dakota",
+  serviceAreaStatewide:
+    "We make special trips statewide for unique projects, by arrangement. Each trip is considered case by case.",
+  serviceRegionName: "Northeast South Dakota",
   url: "https://nmbathupgrades.com",
   phoneDisplay: "(605) 290-6399",
   phoneTel: "+16052906399",

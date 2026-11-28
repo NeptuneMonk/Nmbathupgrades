@@ -21,7 +21,7 @@ export type Area = {
   faqs: AreaFaq[];
 };
 
-export const areas: Area[] = [
+const areaEntries: Area[] = [
   {
     slug: "aberdeen",
     name: "Aberdeen",
@@ -39,9 +39,9 @@ export const areas: Area[] = [
     angleHeading: "At the shop, not a drive away",
     angle: [
       "Because the shop is in Aberdeen, this is the page for people who can point at a bathroom and have someone there without planning a highway day. Call (605) 290-6399, say what the room is doing wrong, and we set a time to look at it.",
-      "If the work is in Groton, Warner, Frederick, or farther out, those towns have their own pages with the drive spelled out. The services themselves, from a tub conversion to a full remodel, are written up once and linked below so this page does not pretend to be six different companies.",
+      "If the work is in Mina, Groton, Warner, Frederick, or farther out, those towns have their own pages with the drive spelled out. The services themselves, from a tub conversion to a full remodel, are written up once and linked below so this page does not pretend to be six different companies.",
     ],
-    nearby: ["groton", "warner", "frederick", "ipswich"],
+    nearby: ["groton", "mina", "warner", "ipswich"],
     faqs: [
       {
         question: "Where do I meet NM Bath Upgrades in Aberdeen?",
@@ -88,7 +88,7 @@ export const areas: Area[] = [
       "Bathroom upgrades in Warner, SD, about 13 miles south of Aberdeen on U.S. 281. Call NM Bath Upgrades at (605) 290-6399.",
     h1: "Bathroom upgrades in Warner, South Dakota",
     paragraphs: [
-      "Warner is the close town south of Aberdeen, about 13 miles down U.S. Highway 281 and still in Brown County. Of the towns on this site, it is the shortest highway trip. That matters because a quote visit can be a morning stop without eating the whole day, which is not true of Redfield or Mobridge.",
+      "Warner is the close town south of Aberdeen, about 13 miles down U.S. Highway 281 and still in Brown County. Mina is a similar distance, but west on U.S. 12, so the two trips are not interchangeable. A Warner visit can be a morning stop without eating the whole day, which is not true of Redfield, Mobridge, or Watertown.",
       "Houses here are often one-bath town houses and farm places. The work that fits that kind of room is usually practical: a shower you can step into, a vanity that matches the plumbing wall, and a floor that can take wet feet from the door to the shower. A full remodel is on the list if the room needs it. It is not the assumption.",
       "Redfield is farther south on the same highway, about 42 miles from Aberdeen, and it is the Spink County seat rather than a Brown County neighbor. If you are in Warner, you are not asking us to plan a Redfield day. Say Warner when you call so the drive is quoted for the right town.",
     ],
@@ -102,7 +102,7 @@ export const areas: Area[] = [
       {
         question: "How far is Warner from the shop?",
         answer:
-          "About 13 miles south of Aberdeen on U.S. 281. It is the closest town on this list outside Aberdeen, and the visit is still scheduled by phone.",
+          "About 13 miles south of Aberdeen on U.S. 281. Mina is about the same distance west, on a different highway. The visit is still scheduled by phone.",
       },
     ],
   },
@@ -122,10 +122,10 @@ export const areas: Area[] = [
     ],
     angleHeading: "Edmunds County, by appointment",
     angle: [
-      "West of Aberdeen, the highway towns get farther apart. Ipswich is the one we can reach in roughly half an hour. That is the planning fact. The bathroom work is the same list used in Aberdeen: showers, vanities, tile, accessibility changes, and full remodels.",
+      "West of Aberdeen, Mina is the closer stop on U.S. 12, and Ipswich is the Edmunds County seat about half an hour out. That is the planning fact. The bathroom work is the same list used in Aberdeen: showers, vanities, tile, accessibility changes, and full remodels.",
       "Have the address ready, and say whether anyone in the house needs a lower entry or a seat. Those details change the quote more than the county line does.",
     ],
-    nearby: ["aberdeen", "mobridge"],
+    nearby: ["mina", "aberdeen", "mobridge"],
     faqs: [
       {
         question: "Will you come to Ipswich for a quote?",
@@ -181,7 +181,7 @@ export const areas: Area[] = [
       "The practical topics on a Webster visit are the ones the climate and the houses suggest: a shower entry someone can use year-round, a fan that actually moves air, and a floor that can handle wet feet. Those are remodeling choices. They are written into a quote after we see the room.",
       "Britton is northeast of Aberdeen in Marshall County and is not on this U.S. 12 run. A Webster day and a Britton day are separate. Tell us which town, not just 'east of Aberdeen.'",
     ],
-    nearby: ["groton", "britton"],
+    nearby: ["groton", "britton", "watertown"],
     faqs: [
       {
         question: "Is Webster close enough for a quote visit?",
@@ -200,7 +200,7 @@ export const areas: Area[] = [
       "Bathroom upgrades in Mobridge, SD, about 85 miles west of Aberdeen on U.S. 12. Visits are scheduled. Call (605) 290-6399.",
     h1: "Bathroom upgrades in Mobridge, South Dakota",
     paragraphs: [
-      "Mobridge is the far town on this list. It sits on the Missouri River in Walworth County, about 85 miles west of Aberdeen on U.S. Highway 12, through Ipswich. Plan on about an hour and a half. That distance is the whole point of a separate page: we will not describe Mobridge as if it were a neighboring subdivision.",
+      "Mobridge is the west end of this list. It sits on the Missouri River in Walworth County, about 85 miles west of Aberdeen on U.S. Highway 12, through Ipswich and Mina. Plan on about an hour and a half. That distance is the point of a separate page: we will not describe Mobridge as if it were a neighboring subdivision. Watertown is a different direction and a longer drive.",
       "Quote visits are scheduled on purpose, sometimes on a day that also makes sense for Ipswich if you asked for that and the calendar agrees. They are not same-day emergency calls, and this site does not offer a 24-hour promise. If the bathroom can wait for a planned trip, call and we will say whether we can put Mobridge on the book.",
       "The work itself is the same set of bathroom upgrades: a tub that should become a shower, a walk-in entry, a vanity, tile, or changes that make the room easier to use. The river town does not get a different trade. It gets an honest drive time.",
     ],
@@ -237,7 +237,7 @@ export const areas: Area[] = [
       "Tell us the address and what has to change. A grab bar and a handheld sprayer are a different visit from a gutted bathroom, and on a one-hour drive that difference decides whether the trip is worth making.",
       "The phone number does not change with the county. Call (605) 290-6399. The company is Neptune Monkey LLC, doing this work as NM Bath Upgrades, based in Aberdeen.",
     ],
-    nearby: ["webster", "frederick", "aberdeen"],
+    nearby: ["sisseton", "webster", "frederick"],
     faqs: [
       {
         question: "Is Britton on the way to Webster?",
@@ -262,7 +262,7 @@ export const areas: Area[] = [
     ],
     angleHeading: "North of Aberdeen, still Brown County",
     angle: [
-      "Brown County on this site includes Aberdeen, Groton to the east, Warner to the south, and Frederick to the north. The shop address is the same for all four. The drive is not.",
+      "Brown County on this site includes Aberdeen, Groton to the east, Warner to the south, and Frederick to the north. The company is based in Aberdeen for all four. The drive is not.",
       "Accessibility upgrades and solid showers are the requests that come up most in a phone call from a smaller town. Read those service pages for the work itself. Use this page for the trip.",
     ],
     nearby: ["aberdeen", "britton"],
@@ -274,7 +274,112 @@ export const areas: Area[] = [
       },
     ],
   },
+  {
+    slug: "mina",
+    name: "Mina",
+    county: "Edmunds County",
+    drive: "About 13 miles west of Aberdeen on U.S. Highway 12.",
+    title: "Bathroom Upgrades in Mina, SD | NM Bath Upgrades",
+    description:
+      "Bathroom upgrades in Mina, SD, about 13 miles west of Aberdeen on U.S. 12. Call NM Bath Upgrades at (605) 290-6399.",
+    h1: "Bathroom upgrades in Mina, South Dakota",
+    paragraphs: [
+      "Mina is the close town west of Aberdeen, about 13 miles out on U.S. Highway 12, just over the line into Edmunds County. Warner is a similar distance, but south on U.S. 281. A Mina visit is the westbound neighbor trip, not the southbound one.",
+      "Mina Lake Recreation Area sits off that same highway, about 12 miles west of Aberdeen. Some houses are in the little town, and some are lake places. We quote the bathroom that is there. We do not treat a lake cabin as a different trade, and we do not publish a street address for ourselves.",
+      "Ipswich is farther west on U.S. 12, the Edmunds County seat, about 28 miles from Aberdeen. If the bathroom is in Mina, say Mina. If it is in Ipswich, that is a longer scheduled visit. The two are not one stop.",
+    ],
+    angleHeading: "The west neighbor, before Ipswich",
+    angle: [
+      "Because Mina is close, a quote can be a short trip without becoming an all-day highway run. It is still scheduled by phone. Call (605) 290-6399 and say whether the house is in town or out by the lake.",
+      "The work is the same list used in Aberdeen: a tub that should be a shower, a walk-in entry, a vanity, tile, or a full room when more than one fixture is tired. The page for each of those jobs is linked below.",
+    ],
+    nearby: ["aberdeen", "ipswich"],
+    faqs: [
+      {
+        question: "Is Mina the same trip as Ipswich?",
+        answer:
+          "No. Mina is about 13 miles west of Aberdeen on U.S. 12. Ipswich is the county seat farther west, about 28 miles out. Tell us which one when you call.",
+      },
+    ],
+  },
+  {
+    slug: "sisseton",
+    name: "Sisseton",
+    county: "Roberts County",
+    drive: "About 65 miles northeast of Aberdeen, roughly an hour and a quarter, in Roberts County.",
+    title: "Bathroom Upgrades in Sisseton, SD | NM Bath Upgrades",
+    description:
+      "Bathroom upgrades in Sisseton, SD, about 65 miles northeast of Aberdeen in Roberts County. Call (605) 290-6399.",
+    h1: "Bathroom upgrades in Sisseton, South Dakota",
+    paragraphs: [
+      "Sisseton is the Roberts County seat, about 65 miles northeast of Aberdeen, roughly an hour and a quarter. It is not Britton, which is closer, in Marshall County, about an hour out. It is not Watertown, which is southeast in Codington County and a longer drive.",
+      "The town sits up on the Coteau, with Lake Traverse to the east. Quote requests here are scheduled as their own trip. We do not pick Sisseton up on the way to Webster, because Webster is the U.S. 12 town and Sisseton is not on that line. Call with the address of the bathroom and what has to change before we put the miles on the truck.",
+      "A unique project past Sisseton, or anywhere else in South Dakota that is not on this regular list, is the statewide conversation. We make special trips for unique projects, by arrangement, and each one is considered case by case. Sisseton itself is a regular scheduled town on this list.",
+    ],
+    angleHeading: "Roberts County, not a Webster stop",
+    angle: [
+      "Have the town right when you call. Britton, Webster, Sisseton, and Watertown are four different drives from Aberdeen. Mixing them up is how a one-hour trip becomes a two-hour one.",
+      "The bathroom work does not change with the county: showers, vanities, tile, accessibility changes, and full remodels. This page is about the trip. The service pages describe the work.",
+    ],
+    nearby: ["britton", "watertown", "webster"],
+    faqs: [
+      {
+        question: "Do you schedule Sisseton separately from Britton?",
+        answer:
+          "Yes. Britton is in Marshall County, roughly an hour northeast of Aberdeen. Sisseton is the Roberts County seat, about 65 miles northeast, roughly an hour and a quarter. They are not the same appointment.",
+      },
+    ],
+  },
+  {
+    slug: "watertown",
+    name: "Watertown",
+    county: "Codington County",
+    drive: "About 100 miles southeast of Aberdeen, roughly an hour and 45 minutes.",
+    title: "Bathroom Upgrades in Watertown, SD | NM Bath Upgrades",
+    description:
+      "Bathroom upgrades in Watertown, SD, about 100 miles southeast of Aberdeen. Visits are scheduled. Call (605) 290-6399.",
+    h1: "Bathroom upgrades in Watertown, South Dakota",
+    paragraphs: [
+      "Watertown is the Codington County seat, about 100 miles southeast of Aberdeen, roughly an hour and 45 minutes. It is the southeast end of the regular list. Webster is closer and more nearly due east, on U.S. 12 in Day County. Sisseton is northeast, in Roberts County. A Watertown day is not either of those.",
+      "Lake Kampeska is in Watertown, and the city is larger than the highway towns between here and there. The bathrooms we get asked about are still ordinary house baths: a tub that should become a shower, a walk-in entry, a vanity, tile, or a full room. The size of the city does not change the quote. We still look at the room before we price it.",
+      "Because the drive is long, Watertown visits are scheduled on purpose. They are not same-day calls. If the project is somewhere in South Dakota beyond this list, that is a special trip for a unique project, by arrangement, and it is considered case by case. Watertown itself is on the regular list.",
+    ],
+    angleHeading: "The southeast end of the regular list",
+    angle: [
+      "Call (605) 290-6399 with the address and whether this is the only bathroom. On a drive this long, a single fixture and a full remodel are different decisions, and we would rather sort that out before anyone leaves Aberdeen.",
+      "The company is Neptune Monkey LLC, doing this bathroom work as NM Bath Upgrades, based in Aberdeen. There is no second office in Watertown, and we do not publish a street address.",
+    ],
+    nearby: ["webster", "sisseton"],
+    faqs: [
+      {
+        question: "Is Watertown a regular quote trip or a special statewide trip?",
+        answer:
+          "Watertown is on the regular list, about 100 miles southeast of Aberdeen, and the visit is scheduled. A project somewhere else in South Dakota, off this list, is the special trip we consider case by case.",
+      },
+    ],
+  },
 ];
+
+const areaOrder = [
+  "aberdeen",
+  "groton",
+  "mina",
+  "ipswich",
+  "warner",
+  "redfield",
+  "webster",
+  "britton",
+  "frederick",
+  "mobridge",
+  "sisseton",
+  "watertown",
+] as const;
+
+export const areas: Area[] = areaOrder.map((slug) => {
+  const area = areaEntries.find((item) => item.slug === slug);
+  if (!area) throw new Error(`Missing service-area entry: ${slug}`);
+  return area;
+});
 
 export function getArea(slug: string): Area | undefined {
   return areas.find((area) => area.slug === slug);

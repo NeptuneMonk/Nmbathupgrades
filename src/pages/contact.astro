@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import QuoteForm from "../components/QuoteForm.astro";
 import { business, publicPlace } from "../data/business";
+import ServiceAreaBlurb from "../components/ServiceAreaBlurb.astro";
 import { breadcrumbNode } from "../lib/schema";
 
 const title = "Free Bathroom Quote in Aberdeen, SD | NM Bath Upgrades";
@@ -19,6 +20,7 @@ const crumbs = [
     <Breadcrumbs items={crumbs} />
     <p class="kicker">Contact</p>
     <h1>Request a free quote</h1>
+    <ServiceAreaBlurb />
     <p class="lede">
       Call {business.phoneDisplay}. We look at the bathroom before pricing the work.
     </p>

@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     question: "Which towns are on the list?",
-    answer: `The service area is ${business.serviceArea}. Aberdeen is home. We also schedule quotes in ${areas
+    answer: `${business.serviceAreaLead}, ${business.serviceAreaCoverage}. ${business.serviceAreaStatewide} Aberdeen is home. We also schedule quotes in ${areas
       .filter((area) => area.slug !== "aberdeen")
       .map((area) => area.name)
       .join(", ")}. Each town page states the drive from the shop.`,
@@ -50,7 +50,7 @@ const faqs = [
       <h1>Bathroom upgrades for Aberdeen homes.</h1>
       <p class="lede">
         {business.dbaLine} We quote tub-to-shower conversions, walk-in showers, remodels, vanities, tile, and
-        accessibility work for {business.serviceArea}.
+        accessibility work for {business.serviceAreaLead}, {business.serviceAreaCoverage}. {business.serviceAreaStatewide}
       </p>
       <p class="actions">
         <a class="btn btn-primary" href={`tel:${business.phoneTel}`}>Call {business.phoneDisplay}</a>

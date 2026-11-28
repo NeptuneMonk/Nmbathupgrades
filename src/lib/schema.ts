@@ -14,7 +14,7 @@ export function businessNode(): Record<string, unknown> {
     url: `${business.url}/`,
     telephone: business.phoneSchema,
     image: `${business.url}/og.png`,
-    description: `${business.dbaLine} Bathroom upgrades in ${business.serviceArea}.`,
+    description: `${business.dbaLine} ${business.serviceAreaLead}, ${business.serviceAreaCoverage}.`,
     address: {
       "@type": "PostalAddress",
       addressLocality: business.city,
@@ -22,12 +22,13 @@ export function businessNode(): Record<string, unknown> {
       addressCountry: business.country,
     },
     areaServed: [
-      { "@type": "AdministrativeArea", name: business.serviceArea },
       ...areas.map((area) => ({
         "@type": "City",
         name: area.name,
         containedInPlace: { "@type": "AdministrativeArea", name: `${area.county}, South Dakota` },
       })),
+      { "@type": "AdministrativeArea", name: business.serviceRegionName },
+      { "@type": "State", name: "South Dakota" },
     ],
     sameAs: [business.facebookPage, business.facebookShare],
     hasOfferCatalog: {

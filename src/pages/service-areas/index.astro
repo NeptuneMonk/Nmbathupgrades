@@ -4,11 +4,12 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import QuoteForm from "../../components/QuoteForm.astro";
 import { areas } from "../../data/areas";
 import { business } from "../../data/business";
+import ServiceAreaBlurb from "../../components/ServiceAreaBlurb.astro";
 import { breadcrumbNode } from "../../lib/schema";
 
-const title = "Aberdeen and northeast South Dakota | NM Bath Upgrades";
+const title = "Aberdeen and the surrounding area | NM Bath Upgrades";
 const description =
-  "NM Bath Upgrades quotes bathroom work in Aberdeen and northeast South Dakota. Call (605) 290-6399.";
+  "Bathroom quotes for Aberdeen and the surrounding area, serving northeast South Dakota. Call (605) 290-6399.";
 const crumbs = [
   { name: "Home", path: "/" },
   { name: "Service area", path: "/service-areas/" },
@@ -25,10 +26,10 @@ const crumbs = [
   <header class="page-hero wrap">
     <Breadcrumbs items={crumbs} />
     <p class="kicker">Where we drive</p>
-    <h1>{business.serviceArea}</h1>
+    <h1>{business.serviceAreaLead}</h1>
+    <ServiceAreaBlurb />
     <p class="lede">
-      NM Bath Upgrades serves {business.serviceArea}. The towns below are the list. Farther towns are scheduled
-      trips, and each page says how far that trip is. The bathroom work does not change with the county line.
+      The towns below are the regular list. Each page says how far the drive is. The bathroom work does not change with the county line.
     </p>
   </header>
   <section class="section wrap">

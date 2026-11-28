@@ -4,6 +4,7 @@ import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import FaqList from "../../components/FaqList.astro";
 import QuoteForm from "../../components/QuoteForm.astro";
 import { areas, getArea } from "../../data/areas";
+import ServiceAreaBlurb from "../../components/ServiceAreaBlurb.astro";
 import { services } from "../../data/services";
 import { breadcrumbNode, faqNode } from "../../lib/schema";
 
@@ -32,6 +33,7 @@ const crumbs = [
 >
   <header class="page-hero wrap">
     <Breadcrumbs items={crumbs} />
+    <ServiceAreaBlurb />
     <p class="kicker">{area.county}</p>
     <h1>{area.h1}</h1>
     <p class="drive">{area.drive}</p>

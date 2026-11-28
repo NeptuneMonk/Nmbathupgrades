@@ -656,7 +656,9 @@ textarea {
   padding: 2rem 0 1.4rem;
 }
 
-.site-footer a {
+.site-footer a,
+.site-footer .kicker,
+.site-footer .service-area-blurb p {
   color: #f3eee4;
 }
 
