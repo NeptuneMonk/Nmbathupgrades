@@ -55,8 +55,12 @@ for (const file of files) {
   if (!html.includes("LocalBusiness")) fail(file, "missing LocalBusiness");
   if (!html.includes("tel:+16052906399")) fail(file, "missing tel:+16052906399");
   if (!html.includes("(605) 290-6399")) fail(file, "missing visible phone");
-  if (!html.includes("NM Bath Upgrades is a DBA of NM Construction LLC")) {
+  if (!html.includes("NM Bath Upgrades is a DBA of Neptune Monkey LLC")) {
     fail(file, "missing exact DBA line");
+  }
+  const wrongEntity = "NM Construction" + " LLC";
+  if (html.includes(wrongEntity) || html.includes("Construction" + " LLC")) {
+    fail(file, "legal entity must be Neptune Monkey LLC");
   }
   if (/d\/b\/a/i.test(html)) fail(file, "use DBA, not d/b/a");
   if (!html.includes('href="/contact/"')) fail(file, "missing Contact link");

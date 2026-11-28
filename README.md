@@ -1,6 +1,6 @@
 # NM Bath Upgrades
 
-Marketing site for NM Bath Upgrades, a DBA of NM Construction LLC. Service area: Aberdeen and northeast South Dakota. Phone: (605) 290-6399. Do not publish a street address or ZIP. The street address is a home.
+Marketing site for NM Bath Upgrades, a DBA of Neptune Monkey LLC. NM Construction is a DBA of that company, not a separate legal entity. Service area: Aberdeen and northeast South Dakota. Phone: (605) 290-6399. Do not publish a street address or ZIP. The street address is a home.
 
 The site is a static [Astro](https://astro.build/) build. It is meant to be hosted on GitHub Pages for the GitHub account **NeptuneMonk**, with the custom domain **nmbathupgrades.com**.
 

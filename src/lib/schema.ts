@@ -10,6 +10,7 @@ export function businessNode(): Record<string, unknown> {
     "@id": `${business.url}/#business`,
     name: business.name,
     legalName: business.legalName,
+    alternateName: business.alternateName,
     url: `${business.url}/`,
     telephone: business.phoneSchema,
     image: `${business.url}/og.png`,

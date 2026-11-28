@@ -235,7 +235,7 @@ export const areas: Area[] = [
     angleHeading: "A separate trip northeast",
     angle: [
       "Tell us the address and what has to change. A grab bar and a handheld sprayer are a different visit from a gutted bathroom, and on a one-hour drive that difference decides whether the trip is worth making.",
-      "The phone number does not change with the county. Call (605) 290-6399. The shop is NM Construction LLC, doing this work as NM Bath Upgrades, based in Aberdeen.",
+      "The phone number does not change with the county. Call (605) 290-6399. The company is Neptune Monkey LLC, doing this work as NM Bath Upgrades, based in Aberdeen.",
     ],
     nearby: ["webster", "frederick", "aberdeen"],
     faqs: [

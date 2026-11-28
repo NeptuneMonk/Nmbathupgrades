@@ -8,7 +8,7 @@ import { breadcrumbNode } from "../lib/schema";
 
 const title = "About NM Bath Upgrades | Aberdeen, SD";
 const description =
-  "NM Bath Upgrades is a DBA of NM Construction LLC in Aberdeen and northeast South Dakota. Call (605) 290-6399.";
+  "NM Bath Upgrades is a DBA of Neptune Monkey LLC in Aberdeen and northeast South Dakota. Call (605) 290-6399.";
 const crumbs = [
   { name: "Home", path: "/" },
   { name: "About", path: "/about/" },
@@ -25,9 +25,8 @@ const crumbs = [
   <article class="section wrap prose">
     <h2>The name on the door</h2>
     <p>
-      NM Bath Upgrades is the name for bathroom upgrades. The company is {business.legalName}, based in {publicPlace}.
-      If you are writing a check, confirming a quote, or looking the business up, both names belong to the same company.
-      We do not publish a street address.
+      {business.dbaLine} {business.legalName} is a South Dakota company, based in {publicPlace}.
+      The owner also does business as NM Construction. We do not publish a street address.
     </p>
     <p>
       Call <a href={`tel:${business.phoneTel}`}>{business.phoneDisplay}</a>. The

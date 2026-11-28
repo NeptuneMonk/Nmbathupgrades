@@ -6,8 +6,9 @@
  */
 export const business = {
   name: "NM Bath Upgrades",
-  legalName: "NM Construction LLC",
-  dbaLine: "NM Bath Upgrades is a DBA of NM Construction LLC.",
+  legalName: "Neptune Monkey LLC",
+  alternateName: "NM Construction",
+  dbaLine: "NM Bath Upgrades is a DBA of Neptune Monkey LLC.",
   serviceArea: "Aberdeen and northeast South Dakota",
   url: "https://nmbathupgrades.com",
   phoneDisplay: "(605) 290-6399",
