@@ -2,12 +2,12 @@
 import Base from "../layouts/Base.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import QuoteForm from "../components/QuoteForm.astro";
-import { addressLine, business, mapsUrl } from "../data/business";
+import { business, publicPlace } from "../data/business";
 import { breadcrumbNode } from "../lib/schema";
 
 const title = "Free Bathroom Quote in Aberdeen, SD | NM Bath Upgrades";
 const description =
-  "Request a free bathroom quote in Aberdeen, SD. Call NM Bath Upgrades at (605) 290-6399 or write from the contact page. Shop: 409 S Dakota St.";
+  "Request a free bathroom quote in Aberdeen, SD. Call NM Bath Upgrades at (605) 290-6399. We look at the bathroom before pricing the work.";
 const crumbs = [
   { name: "Home", path: "/" },
   { name: "Free quote", path: "/contact/" },
@@ -29,7 +29,7 @@ const crumbs = [
       <address>
         <strong>{business.name}</strong><br />
         {business.dbaLine}<br />
-        <a href={mapsUrl}>{addressLine}</a><br />
+        {publicPlace}<br />
         <a href={`tel:${business.phoneTel}`}>{business.phoneDisplay}</a>
       </address>
       {

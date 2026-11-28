@@ -3,12 +3,11 @@ import Base from "../../layouts/Base.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import QuoteForm from "../../components/QuoteForm.astro";
 import { areas } from "../../data/areas";
-import { business } from "../../data/business";
 import { breadcrumbNode } from "../../lib/schema";
 
 const title = "Service Area around Aberdeen, SD | NM Bath Upgrades";
 const description =
-  "NM Bath Upgrades quotes bathroom work in Aberdeen and nearby South Dakota towns, from the shop at 409 S Dakota St. Call (605) 290-6399.";
+  "NM Bath Upgrades quotes bathroom work in Aberdeen and nearby South Dakota towns. Call (605) 290-6399.";
 const crumbs = [
   { name: "Home", path: "/" },
   { name: "Service area", path: "/service-areas/" },
@@ -27,7 +26,7 @@ const crumbs = [
     <p class="kicker">Where we drive</p>
     <h1>Bathroom quotes around Aberdeen</h1>
     <p class="lede">
-      The shop is at {business.street} in Aberdeen. Towns farther out are scheduled trips, and each page says how far
+      NM Bath Upgrades is based in Aberdeen. Towns farther out are scheduled trips, and each page says how far
       that trip is. The bathroom work does not change with the county line. The drive does.
     </p>
   </header>

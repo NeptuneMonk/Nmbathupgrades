@@ -3,8 +3,11 @@ import Base from "../layouts/Base.astro";
 import FaqList from "../components/FaqList.astro";
 import QuoteForm from "../components/QuoteForm.astro";
 import { areas } from "../data/areas";
-import { addressLine, business } from "../data/business";
+import { business } from "../data/business";
+import { heroPhoto } from "../data/gallery";
+import { reviews } from "../data/reviews";
 import { services } from "../data/services";
+import ProjectPhoto from "../components/ProjectPhoto.astro";
 import { breadcrumbNode, faqNode } from "../lib/schema";
 
 const title = "Bathroom Upgrades in Aberdeen, SD | NM Bath Upgrades";
@@ -14,7 +17,7 @@ const description =
 const faqs = [
   {
     question: "Where is NM Bath Upgrades?",
-    answer: `The shop is at ${addressLine}. ${business.dbaLine} Call ${business.phoneDisplay}.`,
+    answer: `NM Bath Upgrades is based in Aberdeen, South Dakota. ${business.dbaLine} Call ${business.phoneDisplay}. We do not publish a street address.`,
   },
   {
     question: "What bathroom work do you quote?",
@@ -47,24 +50,20 @@ const faqs = [
       <h1>Bathroom upgrades for Aberdeen homes.</h1>
       <p class="lede">
         {business.dbaLine} We quote tub-to-shower conversions, walk-in showers, remodels, vanities, tile, and
-        accessibility work from the shop at {business.street}.
+        accessibility work for homes in Aberdeen and nearby towns.
       </p>
       <p class="actions">
         <a class="btn btn-primary" href={`tel:${business.phoneTel}`}>Call {business.phoneDisplay}</a>
         <a class="btn btn-ghost" href="#quote">Request a free quote</a>
       </p>
     </div>
-    <figure class="board">
-      <svg viewBox="0 0 320 380" role="img" aria-label="Line drawing of a walk-in shower. Not a photo of finished work.">
-        <rect x="48" y="48" width="224" height="280" fill="#f6f0e6" stroke="#1a3f38" stroke-width="4"></rect>
-        <path d="M48 292h224" stroke="#8a3d1d" stroke-width="10"></path>
-        <rect x="78" y="214" width="70" height="28" fill="none" stroke="#1a3f38" stroke-width="3"></rect>
-        <path d="M196 86c22 28 22 58 0 86" fill="none" stroke="#1a3f38" stroke-width="3" stroke-linecap="round"></path>
-        <circle cx="196" cy="78" r="7" fill="#8a3d1d"></circle>
-        <path d="M70 120h40" stroke="#1a3f38" stroke-width="3" stroke-linecap="round"></path>
-      </svg>
-      <figcaption>A drawing of a walk-in shower. Project photos go in the gallery when the shop adds them.</figcaption>
-    </figure>
+    <div class="hero-shot">
+      <ProjectPhoto photo={heroPhoto} caption={false} />
+      <p class="hero-caption">
+        A finished tub-to-shower conversion. The bench is a solid built-in seat, not a folding seat.
+        <a href="/gallery/">More project photos</a>
+      </p>
+    </div>
   </section>
 
   <section class="section wrap">
@@ -108,7 +107,7 @@ const faqs = [
 
   <section class="section wrap">
     <h2>Towns we schedule</h2>
-    <p>Aberdeen is home. The other towns are real drives from {business.street}, written so you know what you are asking for.</p>
+    <p>Aberdeen is home. The other towns are real drives from Aberdeen, written so you know what you are asking for.</p>
     <div class="area-grid">
       {
         areas.map((area) => (
@@ -126,15 +125,24 @@ const faqs = [
     <div class="notice">
       <h2>Photos</h2>
       <p>
-        Finished-project photos will be posted in the <a href="/gallery/">gallery</a> when the shop adds them.
-        Nothing on this site is a stand-in for a job we have not shown.
+        Finished bathrooms are in the <a href="/gallery/">gallery</a>, including tub-to-shower conversions,
+        walk-in showers, vanities, and tile.
       </p>
     </div>
     <div class="notice">
       <h2>Reviews</h2>
+      {
+        reviews[0] ? (
+          <blockquote>
+            <p>{reviews[0].quote}</p>
+            <footer>
+              <a href={reviews[0].sourceUrl}>{reviews[0].name}, {reviews[0].source}</a>
+            </footer>
+          </blockquote>
+        ) : null
+      }
       <p>
-        Customer wording will be posted on the <a href="/reviews/">reviews</a> page when we have it.
-        The <a href={business.facebookPage}>Facebook page</a> is linked. We do not copy words onto this site from memory.
+        <a href="/reviews/">Read the review</a>
       </p>
     </div>
   </section>

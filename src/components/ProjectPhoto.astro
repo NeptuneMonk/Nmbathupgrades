@@ -1,0 +1,27 @@
+---
+import type { GalleryPhoto } from "../data/gallery";
+
+interface Props {
+  photo: GalleryPhoto;
+  eager?: boolean;
+  caption?: boolean;
+}
+
+const { photo, eager = false, caption = true } = Astro.props;
+---
+
+<figure class="shot">
+  <picture>
+    <source srcset={photo.webp} type="image/webp" />
+    <img
+      src={photo.jpg}
+      alt={photo.alt}
+      width={photo.width}
+      height={photo.height}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      fetchpriority="low"
+    />
+  </picture>
+  {caption ? <figcaption>{photo.alt}</figcaption> : null}
+</figure>

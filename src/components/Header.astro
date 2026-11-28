@@ -25,17 +25,14 @@ function current(href: string): boolean {
 
 <div class="utility">
   <div class="wrap utility-inner">
-    <span>{business.street}, {business.city}, {business.region} {business.postalCode}</span>
+    <span>{business.city}, {business.regionName}</span>
     <a href={`tel:${business.phoneTel}`}>{business.phoneDisplay}</a>
   </div>
 </div>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="NM Bath Upgrades, home">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="7" fill="#1a3f38"></rect>
-        <text x="16" y="21.5" text-anchor="middle" fill="#f3eee4" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-weight="700">NM</text>
-      </svg>
+    <a class="brand" href="/">
+      <img class="brand-logo" src="/logo-mark.png" width="160" height="157" alt="" />
       <span>
         <p class="brand-name">NM Bath Upgrades</p>
         <p class="brand-legal">Aberdeen, South Dakota</p>

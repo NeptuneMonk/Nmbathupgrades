@@ -1,12 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
-import { addressLine, business } from "../data/business";
+import { business, publicPlace } from "../data/business";
 import { breadcrumbNode } from "../lib/schema";
 
 const title = "Privacy | NM Bath Upgrades";
 const description =
-  "How NM Bath Upgrades handles a quote request. The shop is NM Construction LLC at 409 S Dakota St, Aberdeen, SD 57401.";
+  "How NM Bath Upgrades handles a quote request. The shop is NM Construction LLC, based in Aberdeen, South Dakota.";
 const crumbs = [
   { name: "Home", path: "/" },
   { name: "Privacy", path: "/privacy/" },
@@ -20,7 +20,7 @@ const crumbs = [
   </header>
   <article class="section wrap prose">
     <p>
-      {business.name} is {business.legalName}, {addressLine}. Call {business.phoneDisplay} if you want a quote request deleted
+      {business.name} is {business.legalName}, based in {publicPlace}. Call {business.phoneDisplay} if you want a quote request deleted
       or corrected.
     </p>
     <h2>The quote form</h2>

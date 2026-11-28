@@ -7,7 +7,7 @@ import { breadcrumbNode, reviewNodes } from "../lib/schema";
 
 const title = "Customer Reviews | NM Bath Upgrades";
 const description =
-  "Customer reviews for NM Bath Upgrades in Aberdeen, SD. None are published on this site until the wording is a real review.";
+  "A customer review for NM Bath Upgrades in Aberdeen, SD, from Cindy and Terry via Facebook. Call (605) 290-6399.";
 const crumbs = [
   { name: "Home", path: "/" },
   { name: "Reviews", path: "/reviews/" },
@@ -28,7 +28,6 @@ const crumbs = [
       Reviews on this page are written by customers and posted with their words intact. Nothing is listed until that is true.
     </p>
   </header>
-  <!-- TODO(owner): Add real reviews in src/data/reviews.ts. Do not invent quotes. -->
   <section class="section wrap">
     {
       reviews.length === 0 ? (
@@ -55,10 +54,21 @@ const crumbs = [
               <blockquote>
                 <p>{review.quote}</p>
                 <footer>
-                  <cite>{review.name}</cite>
-                  {review.town ? <span> · {review.town}</span> : null}
-                  {review.date ? <span> · {review.date}</span> : null}
-                  {review.source ? <span> · {review.source}</span> : null}
+                  {
+                    review.sourceUrl ? (
+                      <cite>
+                        <a href={review.sourceUrl}>
+                          {review.name}
+                          {review.source ? `, ${review.source}` : ""}
+                        </a>
+                      </cite>
+                    ) : (
+                      <cite>
+                        {review.name}
+                        {review.source ? `, ${review.source}` : ""}
+                      </cite>
+                    )
+                  }
                 </footer>
               </blockquote>
             </li>

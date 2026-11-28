@@ -2,13 +2,13 @@
 import Base from "../layouts/Base.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import { areas } from "../data/areas";
-import { addressLine, business, mapsUrl } from "../data/business";
+import { business, publicPlace } from "../data/business";
 import { services } from "../data/services";
 import { breadcrumbNode } from "../lib/schema";
 
 const title = "About NM Bath Upgrades | Aberdeen, SD";
 const description =
-  "NM Bath Upgrades is a d/b/a of NM Construction LLC at 409 S Dakota St, Aberdeen, SD 57401. Call (605) 290-6399.";
+  "NM Bath Upgrades is a d/b/a of NM Construction LLC in Aberdeen, SD. Call (605) 290-6399.";
 const crumbs = [
   { name: "Home", path: "/" },
   { name: "About", path: "/about/" },
@@ -25,13 +25,13 @@ const crumbs = [
   <article class="section wrap prose">
     <h2>The name on the door</h2>
     <p>
-      NM Bath Upgrades is the name for bathroom upgrades. The company is {business.legalName}. If you are writing a
-      check, confirming a quote, or looking the business up, both names belong to the same shop at {addressLine}.
+      NM Bath Upgrades is the name for bathroom upgrades. The company is {business.legalName}, based in {publicPlace}.
+      If you are writing a check, confirming a quote, or looking the business up, both names belong to the same company.
+      We do not publish a street address.
     </p>
     <p>
-      <a href={mapsUrl}>Open {business.street} in Google Maps</a> or call
-      <a href={`tel:${business.phoneTel}`}>{business.phoneDisplay}</a>. The
-      <a href={business.facebookPage}>Facebook page</a> is the one linked from the shop's share address.
+      Call <a href={`tel:${business.phoneTel}`}>{business.phoneDisplay}</a>. The
+      <a href={business.facebookPage}>Facebook page</a> is the one linked from the shop.
     </p>
     <h2>What this site will quote</h2>
     <ul class="included">

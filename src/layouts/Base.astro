@@ -33,8 +33,6 @@ const graph = jsonLd([businessNode(), webPageNode(title, description, path), ...
     <meta name="format-detection" content="telephone=yes" />
     <meta name="geo.region" content="US-SD" />
     <meta name="geo.placename" content="Aberdeen" />
-    <meta name="geo.position" content={`${business.latitude};${business.longitude}`} />
-    <meta name="ICBM" content={`${business.latitude}, ${business.longitude}`} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={business.name} />
     <meta property="og:title" content={title} />
@@ -49,7 +47,6 @@ const graph = jsonLd([businessNode(), webPageNode(title, description, path), ...
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={`${business.url}/og.png`} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />

@@ -1,6 +1,6 @@
 # NM Bath Upgrades
 
-Marketing site for NM Bath Upgrades, a d/b/a of NM Construction LLC, at 409 S Dakota St, Aberdeen, SD 57401. Phone: (605) 290-6399.
+Marketing site for NM Bath Upgrades, a d/b/a of NM Construction LLC, based in Aberdeen, South Dakota. Phone: (605) 290-6399. Do not publish a street address or ZIP. The street address is a home.
 
 The site is a static [Astro](https://astro.build/) build. It is meant to be hosted on GitHub Pages for the GitHub account **NeptuneMonk**, with the custom domain **nmbathupgrades.com**.
 
@@ -65,16 +65,16 @@ These endpoint URLs are public in the page HTML. That is how these services work
 
 ## Placeholders to fill before launch
 
-Nothing below was invented. The Facebook share link redirects to `https://www.facebook.com/NMConstructionIlc`, and that page required a login, so no photos or reviews were copied from it.
+Approved project photos, the NM logo, the tub-to-shower walk-through, and the Cindy and Terry review are already on the site. Do not add a street address or ZIP anywhere.
 
-- [ ] Paste the quote endpoint in `src/data/quote.ts`.
-- [ ] Confirm the Facebook URL in `src/data/business.ts`.
-- [ ] Add real project photos in `src/data/gallery.ts` (`src` and `alt` on each slot). Files go in `public/gallery/`. Do not use stock photos.
-- [ ] Add real reviews in `src/data/reviews.ts`. Leave the array empty until then. Do not invent names, quotes, or stars.
+Still open:
+
+- [ ] Paste the quote endpoint in `src/data/quote.ts`. Until then the pages ask people to call.
 - [ ] Add public hours in `src/data/business.ts` (`hours`) if you want them shown.
 - [ ] Add `licenseNumber` only if you want that exact number displayed.
-- [ ] Replace `public/og.png` if you want a shop photo instead of the generated card. Keep it 1200×630.
 - [ ] In Basin only: set the success redirect to `https://nmbathupgrades.com/quote-received/`.
+
+Two stills were left out on purpose: `tub-to-shower-after-showerhead-corner-shelf` (caulk blob) and `tub-to-shower-after-door-roller-hardware` (unfinished ceiling paint). They are not in the gallery.
 
 Search the repo for `TODO(owner)` to find the same notes next to the code.
 

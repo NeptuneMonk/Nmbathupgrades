@@ -2,8 +2,10 @@
 import Base from "../../layouts/Base.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import FaqList from "../../components/FaqList.astro";
+import ProjectPhoto from "../../components/ProjectPhoto.astro";
 import QuoteForm from "../../components/QuoteForm.astro";
 import { business } from "../../data/business";
+import { photosForService, walkthrough } from "../../data/gallery";
 import { getService, services } from "../../data/services";
 import { breadcrumbNode, faqNode, serviceNode } from "../../lib/schema";
 
@@ -16,6 +18,7 @@ export function getStaticPaths() {
 
 const { service } = Astro.props;
 const related = service.related.map((slug) => getService(slug)).filter((item) => item !== undefined);
+const photos = photosForService(service.slug);
 const crumbs = [
   { name: "Home", path: "/" },
   { name: "Services", path: "/services/" },
@@ -61,6 +64,43 @@ const crumbs = [
       ))
     }
   </section>
+
+  {
+    photos.length > 0 ? (
+      <section class="section wrap">
+        <h2>Finished work</h2>
+        {service.slug === "tub-to-shower" ? (
+          <p>
+            The tan shower below is a finished tub-to-shower conversion. The bench is a solid built-in seat, not a
+            folding seat, and the grab bars are fixed to the surround.
+          </p>
+        ) : null}
+        <div class="photo-grid">
+          {photos.map((photo) => (
+            <ProjectPhoto photo={photo} />
+          ))}
+        </div>
+        {service.slug === "tub-to-shower" ? (
+          <figure class="walkthrough">
+            <video
+              controls
+              muted
+              playsinline
+              preload="none"
+              poster={walkthrough.poster}
+              width={walkthrough.width}
+              height={walkthrough.height}
+              aria-label={walkthrough.alt}
+            >
+              <source src={walkthrough.webm} type="video/webm" />
+              <source src={walkthrough.mp4} type="video/mp4" />
+            </video>
+            <figcaption>{walkthrough.alt}</figcaption>
+          </figure>
+        ) : null}
+      </section>
+    ) : null
+  }
 
   <div class="wrap">
     <FaqList faqs={service.faqs} />

@@ -166,9 +166,10 @@ p {
   color: inherit;
 }
 
-.brand-mark {
-  width: 2.7rem;
-  height: 2.7rem;
+.brand-logo {
+  width: 3rem;
+  height: auto;
+  display: block;
   flex: none;
 }
 
@@ -545,11 +546,47 @@ textarea {
 }
 
 .placeholder-frame,
-.shot img {
+.shot img,
+.hero-shot img {
   border-radius: 16px;
   border: 1px solid var(--line);
   display: block;
   width: 100%;
+  height: auto;
+}
+
+.hero-shot {
+  margin: 0;
+}
+
+.hero-shot img {
+  max-height: 38rem;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.hero-caption,
+.walkthrough figcaption {
+  margin-top: 0.55rem;
+  color: var(--ink-soft);
+}
+
+.photo-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.walkthrough {
+  margin: 1.2rem 0 0;
+  max-width: 22rem;
+}
+
+.walkthrough video {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  background: var(--pine);
+  display: block;
 }
 
 .placeholder-frame {
@@ -668,6 +705,7 @@ textarea {
   .area-grid,
   .card-grid,
   .gallery-grid,
+  .photo-grid,
   .form-grid,
   .steps {
     grid-template-columns: 1fr 1fr;

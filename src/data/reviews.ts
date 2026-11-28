@@ -1,15 +1,22 @@
 /**
- * TODO(owner): Add real reviews only. Leave this array empty until you have them.
- * Each review needs the customer's words, their name, and the town if you want it public.
- * Do not invent names, quotes, star ratings, or dates.
+ * Real customer wording only. Do not invent names, quotes, star ratings, or dates.
  */
 export type Review = {
   id: string;
   quote: string;
   name: string;
-  town?: string;
-  date?: string;
   source?: string;
+  sourceUrl?: string;
+  date?: string;
 };
 
-export const reviews: Review[] = [];
+export const reviews: Review[] = [
+  {
+    id: "cindy-terry",
+    quote:
+      "Nick and Matt, You are very welcome. We enjoyed visiting with you and the great job you did in our bathroom. I know I bugged you both a lot, but you both were very kind and nice about it. We appreciate you doing a very nice job. We hope you have a nice, wonderful, Happy Thanksgiving!! Cindy and Terry",
+    name: "Cindy and Terry",
+    source: "via Facebook",
+    sourceUrl: "https://www.facebook.com/NMConstructionIlc",
+  },
+];

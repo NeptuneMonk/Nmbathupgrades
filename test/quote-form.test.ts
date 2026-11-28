@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { areas } from "../src/data/areas.ts";
 import { services } from "../src/data/services.ts";
+import { business } from "../src/data/business.ts";
 import { reviews } from "../src/data/reviews.ts";
 import { resolveQuoteForm } from "../src/lib/quote-form.ts";
 
@@ -73,6 +74,13 @@ test("services point at real related pages", () => {
   }
 });
 
-test("no fabricated reviews ship in the data", () => {
-  assert.equal(reviews.length, 0);
+test("the published review is Cindy and Terry, with no street address", () => {
+  assert.equal(reviews.length, 1);
+  assert.equal(reviews[0].name, "Cindy and Terry");
+  assert.equal(reviews[0].source, "via Facebook");
+  assert.equal(reviews[0].sourceUrl, "https://www.facebook.com/NMConstructionIlc");
+  assert.match(reviews[0].quote, /great job you did in our bathroom/);
+  assert.doesNotMatch(JSON.stringify(business), /57401|409|Dakota St|streetAddress/);
+  const areaText = JSON.stringify(areas);
+  assert.doesNotMatch(areaText, /57401|409 S Dakota|streetAddress/);
 });

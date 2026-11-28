@@ -1,5 +1,5 @@
 import { areas } from "../data/areas";
-import { addressLine, business } from "../data/business";
+import { business, publicPlace } from "../data/business";
 import { services } from "../data/services";
 import type { Review } from "../data/reviews";
 import { pageUrl } from "./urls";
@@ -13,19 +13,12 @@ export function businessNode(): Record<string, unknown> {
     url: `${business.url}/`,
     telephone: business.phoneSchema,
     image: `${business.url}/og.png`,
-    description: `${business.dbaLine} Bathroom upgrades from ${addressLine}.`,
+    description: `${business.dbaLine} Bathroom upgrades in ${publicPlace}.`,
     address: {
       "@type": "PostalAddress",
-      streetAddress: business.street,
       addressLocality: business.city,
       addressRegion: business.region,
-      postalCode: business.postalCode,
       addressCountry: business.country,
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: business.latitude,
-      longitude: business.longitude,
     },
     areaServed: areas.map((area) => ({
       "@type": "City",

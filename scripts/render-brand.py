@@ -25,7 +25,8 @@ def og() -> None:
     draw.text((74, 150), "NM Bath Upgrades", font=font(SERIF, 84), fill=CREAM)
     draw.rectangle((78, 280, 230, 286), fill=COPPER)
     draw.text((78, 320), "NM Construction LLC", font=font(SANS, 32), fill=CREAM)
-    draw.text((78, 390), "409 S Dakota St, Aberdeen, SD 57401", font=font(SANS, 32), fill=MIST)
+    # Do not draw a street address or ZIP. That address is a private home.
+    draw.text((78, 390), "Aberdeen, South Dakota", font=font(SANS, 32), fill=MIST)
     draw.text((78, 450), "(605) 290-6399", font=font(SERIF, 48), fill=CREAM)
     image.save(ROOT / "og.png", optimize=True)
 

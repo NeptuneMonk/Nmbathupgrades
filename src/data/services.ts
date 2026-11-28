@@ -41,6 +41,7 @@ export const services: Service[] = [
         heading: "What the quote visit is actually deciding",
         paragraphs: [
           "A phone photo cannot tell us whether the drain sits where a base expects it, or whether the studs will take a door and a grab bar. The visit is that look. Waterproofing and the exact base follow what we find, and both are written into the quote.",
+          "The tan shower in the photos on this page is a finished tub-to-shower conversion. The bench is a solid built-in seat, not a folding seat, and the grab bars are fixed to the surround.",
           "Bring the measurements if you have them, and any product you already like. We still confirm the opening on site before anything is ordered.",
         ],
       },

@@ -54,8 +54,10 @@ for (const file of files) {
   if (!html.includes("HomeAndConstructionBusiness")) fail(file, "missing HomeAndConstructionBusiness");
   if (!html.includes("LocalBusiness")) fail(file, "missing LocalBusiness");
   if (!html.includes("+1-605-290-6399")) fail(file, "missing schema phone");
-  if (!html.includes("409 S Dakota St")) fail(file, "missing street address");
   if (!html.includes("(605) 290-6399")) fail(file, "missing visible phone");
+  if (/409\s+S\s+Dakota|57401|streetAddress|postalCode/i.test(html)) {
+    fail(file, "street address or ZIP is still published");
+  }
   if (!html.includes('name="viewport"')) fail(file, "missing viewport");
 
   const lower = html.toLowerCase();

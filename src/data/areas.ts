@@ -26,15 +26,15 @@ export const areas: Area[] = [
     slug: "aberdeen",
     name: "Aberdeen",
     county: "Brown County",
-    drive: "The shop is in town, at 409 S Dakota St.",
+    drive: "The shop is based in Aberdeen.",
     title: "Quote a Bathroom in Aberdeen, SD | NM Bath Upgrades",
     description:
-      "Bathroom upgrades in Aberdeen, SD from the shop at 409 S Dakota St. Tub-to-shower conversions, walk-in showers, tile, and vanities. Call (605) 290-6399.",
+      "Bathroom upgrades in Aberdeen, SD. Tub-to-shower conversions, walk-in showers, tile, and vanities from NM Bath Upgrades. Call (605) 290-6399.",
     h1: "Bathroom upgrades in Aberdeen, South Dakota",
     paragraphs: [
-      "Aberdeen is home base. NM Bath Upgrades works from 409 S Dakota St, where U.S. 12 and U.S. 281 meet in the Brown County seat. A quote visit here is a drive across town, not a scheduled run out the highway.",
+      "Aberdeen is home base. NM Bath Upgrades is based in Aberdeen, where U.S. 12 and U.S. 281 meet in the Brown County seat. A quote visit here is a drive across town, not a scheduled run out the highway.",
       "The housing mix is the reason the service list is wide. Older houses near the core often have one full bath and a tub that has been in the alcove for decades. Newer edges of town show up with a shower that was builder-basic and a vanity that has given up. Both are quote conversations. Neither one gets a price from the curb.",
-      "Northern State University is in Aberdeen, and so are the streets south of downtown where the shop sits. We do not publish a map of finished jobs. If you want to know whether a crew is already in your part of town, call and ask. The useful fact on this page is the address.",
+      "Northern State University is in Aberdeen. We do not publish a map of finished jobs, and we do not publish a street address. If you want to know whether a crew is already in your part of town, call and ask. Quote visits happen at the bathroom, not at a published shop pin.",
     ],
     angleHeading: "At the shop, not a drive away",
     angle: [
@@ -46,7 +46,7 @@ export const areas: Area[] = [
       {
         question: "Where do I meet NM Bath Upgrades in Aberdeen?",
         answer:
-          "The business address is 409 S Dakota St, Aberdeen, SD 57401. Quote visits are at your bathroom. Call (605) 290-6399 to set that up.",
+          "NM Bath Upgrades is based in Aberdeen, South Dakota. We do not publish a street address. Quote visits are at your bathroom. Call (605) 290-6399 to set that up.",
       },
     ],
   },
@@ -67,7 +67,7 @@ export const areas: Area[] = [
     angleHeading: "A short eastbound visit",
     angle: [
       "Groton is the east neighbor. Webster is farther along the same highway, in Day County, and that trip is a different page because it takes about an hour and sits in lake country. Do not use this page to judge a Webster quote, or the other way around.",
-      "If you are between Aberdeen and Groton, say so on the call. The service list is the same. The only thing that changes is the drive from 409 S Dakota St.",
+      "If you are between Aberdeen and Groton, say so on the call. The service list is the same. The only thing that changes is the drive from Aberdeen.",
     ],
     nearby: ["aberdeen", "webster", "frederick"],
     faqs: [
@@ -102,7 +102,7 @@ export const areas: Area[] = [
       {
         question: "How far is Warner from the shop?",
         answer:
-          "About 13 miles south of 409 S Dakota St on U.S. 281. It is the closest town on this list outside Aberdeen, and the visit is still scheduled by phone.",
+          "About 13 miles south of Aberdeen on U.S. 281. It is the closest town on this list outside Aberdeen, and the visit is still scheduled by phone.",
       },
     ],
   },
@@ -146,7 +146,7 @@ export const areas: Area[] = [
     paragraphs: [
       "Redfield is the Spink County seat, about 42 miles south of Aberdeen on U.S. Highway 281, roughly a 45-minute drive. Warner is on that same road and much closer. A Redfield quote is a planned trip past Warner, not a quick south-edge errand.",
       "Older in-town houses here often have small baths. The quote might be a shower conversion, a vanity that finally has drawers, or a floor that meets the hallway cleanly. Because the drive is longer, we would rather group the visit than treat it as a drop-in. Call with a couple of times that work, and we will match that against the calendar.",
-      "Spink County is not Brown County, and the shop does not have a second address in Redfield. Every visit starts from 409 S Dakota St. If that drive does not make sense for a very small repair, we will say so on the phone before anyone burns the gas.",
+      "Spink County is not Brown County, and the shop does not have a second base in Redfield. Every visit starts from Aberdeen. If that drive does not make sense for a very small repair, we will say so on the phone before anyone burns the gas.",
     ],
     angleHeading: "Farther south, still on 281",
     angle: [
@@ -207,7 +207,7 @@ export const areas: Area[] = [
     angleHeading: "The Missouri River end of the route",
     angle: [
       "Ipswich is the Edmunds County seat partway along U.S. 12. If you are there, you are not in Mobridge, and the drive from the shop is about a third as long. Use the Ipswich page for that quote.",
-      "From Mobridge, the shop phone is still (605) 290-6399 and the shop address is still 409 S Dakota St in Aberdeen. There is no second office on the river.",
+      "From Mobridge, the shop phone is still (605) 290-6399 and the company is still based in Aberdeen. There is no second office on the river.",
     ],
     nearby: ["ipswich"],
     faqs: [
@@ -235,7 +235,7 @@ export const areas: Area[] = [
     angleHeading: "A separate trip northeast",
     angle: [
       "Tell us the address and what has to change. A grab bar and a handheld sprayer are a different visit from a gutted bathroom, and on a one-hour drive that difference decides whether the trip is worth making.",
-      "The phone number does not change with the county. Call (605) 290-6399. The shop is NM Construction LLC, doing this work as NM Bath Upgrades, at 409 S Dakota St, Aberdeen.",
+      "The phone number does not change with the county. Call (605) 290-6399. The shop is NM Construction LLC, doing this work as NM Bath Upgrades, based in Aberdeen.",
     ],
     nearby: ["webster", "frederick", "aberdeen"],
     faqs: [
