@@ -1,26 +1,30 @@
 ---
 import type { GalleryPhoto } from "../data/gallery";
+import { gridImageSizes, photoSrcSet } from "../data/gallery";
 
 interface Props {
   photo: GalleryPhoto;
   eager?: boolean;
   caption?: boolean;
+  sizes?: string;
 }
 
-const { photo, eager = false, caption = true } = Astro.props;
+const { photo, eager = false, caption = true, sizes = gridImageSizes } = Astro.props;
 ---
 
 <figure class="shot">
   <picture>
-    <source srcset={photo.webp} type="image/webp" />
+    <source srcset={photoSrcSet(photo, "webp")} sizes={sizes} type="image/webp" />
     <img
       src={photo.jpg}
+      srcset={photoSrcSet(photo, "jpg")}
+      sizes={sizes}
       alt={photo.alt}
       width={photo.width}
       height={photo.height}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
-      fetchpriority="low"
+      fetchpriority={eager ? "high" : "auto"}
     />
   </picture>
   {caption ? <figcaption>{photo.alt}</figcaption> : null}

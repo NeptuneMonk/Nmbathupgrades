@@ -3,9 +3,10 @@ import { business } from "../data/business";
 
 interface Props {
   path: string;
+  quoteHref?: string;
 }
 
-const { path } = Astro.props;
+const { path, quoteHref = "/contact/" } = Astro.props;
 
 const links = [
   { href: "/services/", label: "Services" },
@@ -38,14 +39,21 @@ function current(href: string): boolean {
         <p class="brand-legal">Aberdeen, South Dakota</p>
       </span>
     </a>
-    <nav class="site-nav" aria-label="Primary">
-      {
-        links.map((link) => (
-          <a href={link.href} aria-current={current(link.href) ? "page" : undefined}>
-            {link.label}
-          </a>
-        ))
-      }
-    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost header-call" href={`tel:${business.phoneTel}`}>Call</a>
+      <a class="btn btn-primary header-quote" href={quoteHref}>Get a quote</a>
+      <details class="nav-details">
+        <summary class="btn btn-ghost menu-button">Menu</summary>
+        <nav class="site-nav" aria-label="Primary">
+          {
+            links.map((link) => (
+              <a href={link.href} aria-current={current(link.href) ? "page" : undefined}>
+                {link.label}
+              </a>
+            ))
+          }
+        </nav>
+      </details>
+    </div>
   </div>
 </header>

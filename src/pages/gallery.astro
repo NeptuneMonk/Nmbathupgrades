@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import ProjectPhoto from "../components/ProjectPhoto.astro";
-import { galleryPhotos } from "../data/gallery";
+import { galleryPhotos, gridImageSizes, photoSrcSet } from "../data/gallery";
 import { breadcrumbNode } from "../lib/schema";
 
 const title = "Bathroom Project Gallery | NM Bath Upgrades";
@@ -14,7 +14,17 @@ const crumbs = [
 ];
 ---
 
-<Base title={title} description={description} path="/gallery/" extraSchema={[breadcrumbNode(crumbs)]}>
+<Base
+  title={title}
+  description={description}
+  path="/gallery/"
+  extraSchema={[breadcrumbNode(crumbs)]}
+  preloadImage={{
+    href: `/gallery/${galleryPhotos[0].id}-680.webp`,
+    srcset: photoSrcSet(galleryPhotos[0], "webp"),
+    sizes: gridImageSizes,
+  }}
+>
   <header class="page-hero wrap">
     <Breadcrumbs items={crumbs} />
     <p class="kicker">Gallery</p>

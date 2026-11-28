@@ -76,8 +76,8 @@ const crumbs = [
           </p>
         ) : null}
         <div class="photo-grid">
-          {photos.map((photo) => (
-            <ProjectPhoto photo={photo} />
+          {photos.map((photo, index) => (
+            <ProjectPhoto photo={photo} eager={index === 0} />
           ))}
         </div>
         {service.slug === "tub-to-shower" ? (

@@ -18,6 +18,7 @@ interface Props {
   imageAlt?: string;
   imageWidth?: number;
   imageHeight?: number;
+  preloadImage?: { href: string; srcset: string; sizes: string };
 }
 
 const {
@@ -31,6 +32,7 @@ const {
   imageAlt = "NM Bath Upgrades: a tan walk-in shower with a solid bench, serving Aberdeen and northeast South Dakota",
   imageWidth = 1200,
   imageHeight = 630,
+  preloadImage,
 } = Astro.props;
 const canonical = path === "/" ? `${business.url}/` : `${business.url}${path.endsWith("/") ? path : `${path}/`}`;
 const imageUrl = image.startsWith("http") ? image : `${business.url}${image.startsWith("/") ? image : `/${image}`}`;
@@ -65,6 +67,21 @@ const graph = jsonLd([businessNode(), webPageNode(title, description, path), ...
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
     <meta name="twitter:image:alt" content={imageAlt} />
+    <link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin />
+    {
+      preloadImage && (
+        <link
+          rel="preload"
+          as="image"
+          href={preloadImage.href}
+          imagesrcset={preloadImage.srcset}
+          imagesizes={preloadImage.sizes}
+          type="image/webp"
+          fetchpriority="high"
+        />
+      )
+    }
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
@@ -75,7 +92,7 @@ const graph = jsonLd([businessNode(), webPageNode(title, description, path), ...
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <Header path={path} />
+    <Header path={path} quoteHref={quoteHref} />
     <main id="main">
       <slot />
     </main>

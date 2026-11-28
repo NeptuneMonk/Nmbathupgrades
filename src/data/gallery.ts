@@ -149,6 +149,14 @@ export const galleryPhotos: GalleryPhoto[] = [
 
 export const heroPhoto = galleryPhotos[0];
 
+export const heroImageSizes = "(min-width: 960px) 42vw, calc(100vw - 2rem)";
+export const gridImageSizes = "(min-width: 960px) 30vw, (min-width: 720px) 46vw, calc(100vw - 2rem)";
+
+/** 680px derivative plus the original. The smaller file is what phones download. */
+export function photoSrcSet(photo: GalleryPhoto, ext: "webp" | "jpg"): string {
+  return `/gallery/${photo.id}-680.${ext} 680w, /gallery/${photo.id}.${ext} ${photo.width}w`;
+}
+
 export function photosForService(slug: string): GalleryPhoto[] {
   return galleryPhotos.filter((item) => item.service === slug);
 }

@@ -4,7 +4,7 @@ import FaqList from "../components/FaqList.astro";
 import QuoteForm from "../components/QuoteForm.astro";
 import { areas } from "../data/areas";
 import { business } from "../data/business";
-import { heroPhoto } from "../data/gallery";
+import { heroImageSizes, heroPhoto, photoSrcSet } from "../data/gallery";
 import { reviews } from "../data/reviews";
 import { services } from "../data/services";
 import ProjectPhoto from "../components/ProjectPhoto.astro";
@@ -43,6 +43,11 @@ const faqs = [
   path="/"
   quoteHref="#quote"
   extraSchema={[faqNode(faqs), breadcrumbNode([{ name: "Home", path: "/" }])]}
+  preloadImage={{
+    href: `/gallery/${heroPhoto.id}-680.webp`,
+    srcset: photoSrcSet(heroPhoto, "webp"),
+    sizes: heroImageSizes,
+  }}
 >
   <section class="hero wrap">
     <div>
@@ -58,7 +63,7 @@ const faqs = [
       </p>
     </div>
     <div class="hero-shot">
-      <ProjectPhoto photo={heroPhoto} caption={false} />
+      <ProjectPhoto photo={heroPhoto} caption={false} eager sizes={heroImageSizes} />
       <p class="hero-caption">
         A finished tub-to-shower conversion. The bench is a solid built-in seat, not a folding seat.
         <a href="/gallery/">More project photos</a>
