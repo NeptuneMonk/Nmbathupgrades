@@ -1,0 +1,17 @@
+---
+import { business } from "../data/business";
+---
+
+<section class="section wrap">
+  <div class="notice">
+    <h2>Get a free bathroom quote</h2>
+    <p>
+      Call <a href={`tel:${business.phoneTel}`}>{business.phoneDisplay}</a> or use the quote form. The shop is in
+      Aberdeen, SD. We look at the bathroom before pricing the work.
+    </p>
+    <p class="actions">
+      <a class="btn btn-primary" href={`tel:${business.phoneTel}`}>Call {business.phoneDisplay}</a>
+      <a class="btn btn-ghost" href="/contact/">Request a free quote</a>
+    </p>
+  </div>
+</section>

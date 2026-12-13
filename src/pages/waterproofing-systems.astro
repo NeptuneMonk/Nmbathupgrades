@@ -1,0 +1,226 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import QuoteCta from "../components/QuoteCta.astro";
+import { articleNode, breadcrumbNode } from "../lib/schema";
+import {
+  formatDollarRange,
+  materialEstimate,
+  showerSizes,
+  systems,
+  type SystemId,
+} from "../data/waterproofing";
+
+const title = "Shower & Bath Waterproofing Systems | NM Bath Upgrades";
+const description =
+  "Tile and grout are not waterproof. Compare KERDI, Wedi, GURU, and RedGard, then estimate shower materials. Aberdeen, SD.";
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Waterproofing", path: "/waterproofing-systems/" },
+];
+const path = "/waterproofing-systems/";
+const defaultEstimate = materialEstimate("kerdi", "tub35");
+---
+
+<Base
+  title={title}
+  description={description}
+  path={path}
+  ogType="article"
+  extraSchema={[articleNode(title, description, path), breadcrumbNode(crumbs)]}
+>
+  <header class="page-hero wrap">
+    <Breadcrumbs items={crumbs} />
+    <p class="kicker">Waterproofing</p>
+    <h1>Shower and bath waterproofing systems</h1>
+    <p class="lede">
+      Tile and grout are not waterproof. The membrane behind the tile is what protects the framing. These notes compare
+      four systems used on showers in Aberdeen, SD. They are planning figures, not a quote.
+    </p>
+  </header>
+
+  <section class="section wrap">
+    <h2>How the four systems compare</h2>
+    <p>Scroll sideways on a phone. The numbers are the manufacturers’ published figures.</p>
+    <div class="table-scroll">
+      <table>
+        <caption>Schluter-KERDI, Wedi, GURU Water-Stop, and RedGard</caption>
+        <thead>
+          <tr>
+            <th scope="col">Detail</th>
+            {systems.map((system) => <th scope="col">{system.name}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">What it is</th>
+            {systems.map((system) => <td>{system.form}</td>)}
+          </tr>
+          <tr>
+            <th scope="row">Perm rating</th>
+            {systems.map((system) => <td>{system.perms}</td>)}
+          </tr>
+          <tr>
+            <th scope="row">Steam</th>
+            {systems.map((system) => <td>{system.steam}</td>)}
+          </tr>
+          <tr>
+            <th scope="row">Seams</th>
+            {systems.map((system) => <td>{system.seams}</td>)}
+          </tr>
+          <tr>
+            <th scope="row">Thinset</th>
+            {systems.map((system) => <td>{system.thinset}</td>)}
+          </tr>
+          <tr>
+            <th scope="row">Flood test</th>
+            {systems.map((system) => <td>{system.flood}</td>)}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section wrap" id="systems">
+    <h2>Pick a system</h2>
+    <div class="choice-row" role="tablist" aria-label="Waterproofing system">
+      {
+        systems.map((system, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${system.id}`}
+            aria-controls={`panel-${system.id}`}
+            aria-selected={index === 0 ? "true" : "false"}
+            data-system={system.id}
+          >
+            {system.name}
+          </button>
+        ))
+      }
+    </div>
+    {
+      systems.map((system, index) => (
+        <article
+          class="system-panel"
+          id={`panel-${system.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${system.id}`}
+          data-system-panel={system.id}
+          hidden={index === 0 ? undefined : true}
+        >
+          <h3>{system.name}</h3>
+          <h4>Pros</h4>
+          <ul class="included">
+            {system.pros.map((item) => <li>{item}</li>)}
+          </ul>
+          <h4>Cons</h4>
+          <ul class="included">
+            {system.cons.map((item) => <li>{item}</li>)}
+          </ul>
+          <h4>Install steps</h4>
+          <ol class="included">
+            {system.steps.map((item) => <li>{item}</li>)}
+          </ol>
+          <h4>Common failures</h4>
+          <ul class="included">
+            {system.failures.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="section wrap" id="estimate">
+    <h2>Rough material estimate</h2>
+    <p>
+      Rough material estimate, prices vary; Dec 2026 retail. This is materials only, not labor. A 3×5 starts from the
+      shelf price. A 4×4 and a 4×6 are scaled by floor and wall area, then shown as a range.
+    </p>
+    <div class="choice-row" role="group" aria-label="Shower size">
+      {
+        showerSizes.map((size, index) => (
+          <button type="button" aria-pressed={index === 0 ? "true" : "false"} data-size={size.id}>
+            {size.name}
+          </button>
+        ))
+      }
+    </div>
+    <p class="form-note" id="size-note">{showerSizes[0].note}</p>
+    <div class="estimate-result" aria-live="polite">
+      <p><strong id="estimate-range">{formatDollarRange(defaultEstimate.low, defaultEstimate.high)}</strong></p>
+      <p id="estimate-summary">{defaultEstimate.summary}</p>
+      <ul class="included" id="estimate-lines">
+        {defaultEstimate.lines.map((line) => <li>{line}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <QuoteCta />
+</Base>
+
+<script>
+  import { formatDollarRange, materialEstimate, showerSizes, type SizeId, type SystemId } from "../data/waterproofing";
+
+  const systemButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-system]")];
+  const panels = [...document.querySelectorAll<HTMLElement>("[data-system-panel]")];
+  const sizeButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-size]")];
+  const rangeEl = document.querySelector("#estimate-range");
+  const summaryEl = document.querySelector("#estimate-summary");
+  const linesEl = document.querySelector("#estimate-lines");
+  const sizeNote = document.querySelector("#size-note");
+
+  let system: SystemId = "kerdi";
+  let size: SizeId = "tub35";
+
+  function render() {
+    for (const button of systemButtons) {
+      const on = button.dataset.system === system;
+      button.setAttribute("aria-selected", on ? "true" : "false");
+    }
+    for (const panel of panels) {
+      panel.hidden = panel.dataset.systemPanel !== system;
+    }
+    for (const button of sizeButtons) {
+      button.setAttribute("aria-pressed", button.dataset.size === size ? "true" : "false");
+    }
+    const found = showerSizes.find((item) => item.id === size);
+    if (sizeNote && found) sizeNote.textContent = found.note;
+    const estimate = materialEstimate(system, size);
+    if (rangeEl) rangeEl.textContent = formatDollarRange(estimate.low, estimate.high);
+    if (summaryEl) summaryEl.textContent = estimate.summary;
+    if (linesEl) {
+      linesEl.replaceChildren(
+        ...estimate.lines.map((line) => {
+          const item = document.createElement("li");
+          item.textContent = line;
+          return item;
+        }),
+      );
+    }
+  }
+
+  for (const button of systemButtons) {
+    button.addEventListener("click", () => {
+      system = (button.dataset.system as SystemId) || system;
+      render();
+    });
+  }
+  for (const button of sizeButtons) {
+    button.addEventListener("click", () => {
+      size = (button.dataset.size as SizeId) || size;
+      render();
+    });
+  }
+
+  systemButtons.forEach((button, index) => {
+    button.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      const next = event.key === "ArrowRight" ? index + 1 : index - 1;
+      const target = systemButtons[(next + systemButtons.length) % systemButtons.length];
+      target.focus();
+      target.click();
+    });
+  });
+</script>

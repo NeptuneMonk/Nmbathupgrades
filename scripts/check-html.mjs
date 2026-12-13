@@ -150,6 +150,8 @@ const required = [
   "gallery/index.html",
   "reviews/index.html",
   "about/index.html",
+  "waterproofing-systems/index.html",
+  "tools/index.html",
   "contact/index.html",
   "privacy/index.html",
   "quote-received/index.html",

@@ -55,6 +55,20 @@ export function businessNode(): Record<string, unknown> {
   return node;
 }
 
+export function articleNode(title: string, description: string, path: string): Record<string, unknown> {
+  return {
+    "@type": "Article",
+    headline: title,
+    description,
+    url: pageUrl(path),
+    mainEntityOfPage: pageUrl(path),
+    datePublished: "2026-12-13",
+    dateModified: "2026-12-13",
+    author: { "@type": "Organization", name: business.name, url: `${business.url}/` },
+    publisher: { "@id": `${business.url}/#business` },
+  };
+}
+
 export function webPageNode(title: string, description: string, path: string): Record<string, unknown> {
   return {
     "@type": "WebPage",

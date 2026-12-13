@@ -19,6 +19,7 @@ interface Props {
   imageWidth?: number;
   imageHeight?: number;
   preloadImage?: { href: string; srcset: string; sizes: string };
+  ogType?: string;
 }
 
 const {
@@ -33,6 +34,7 @@ const {
   imageWidth = 1200,
   imageHeight = 630,
   preloadImage,
+  ogType = "website",
 } = Astro.props;
 const canonical = path === "/" ? `${business.url}/` : `${business.url}${path.endsWith("/") ? path : `${path}/`}`;
 const imageUrl = image.startsWith("http") ? image : `${business.url}${image.startsWith("/") ? image : `/${image}`}`;
@@ -52,7 +54,7 @@ const graph = jsonLd([businessNode(), webPageNode(title, description, path), ...
     <meta name="format-detection" content="telephone=yes" />
     <meta name="geo.region" content="US-SD" />
     <meta name="geo.placename" content="Aberdeen" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={business.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

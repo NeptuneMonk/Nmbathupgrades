@@ -1,0 +1,441 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import QuoteCta from "../components/QuoteCta.astro";
+import { breadcrumbNode } from "../lib/schema";
+
+const title = "Contractor Calculators & Speed Square Guide | NM Bath Upgrades";
+const description =
+  "Concrete yardage, roofing squares, and square footage, plus a speed square guide. NM Bath Upgrades, Aberdeen, SD.";
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Tools", path: "/tools/" },
+];
+
+const features = [
+  {
+    id: "lip",
+    name: "Lip / fence",
+    text: "The lip, or fence, is the heel. It is 7/8 inch thick and is held against the board edge.",
+  },
+  {
+    id: "pivot",
+    name: "Pivot point",
+    text: "The pivot is the stepped corner opposite the 45° edge. Set it on the board and swing the square for an angle or a rafter cut.",
+  },
+  {
+    id: "degrees",
+    name: "Degree scale",
+    text: "The degree scale runs from 0° to 90° along the hypotenuse.",
+  },
+  {
+    id: "common",
+    name: "COMMON scale",
+    text: "The COMMON scale marks rafter pitch for a common rafter.",
+  },
+  {
+    id: "hipval",
+    name: "HIP-VAL scale",
+    text: "The HIP-VAL scale marks hip and valley pitch. Those cuts are figured on a 17 inch run.",
+  },
+  {
+    id: "ruler",
+    name: "Ruler edge",
+    text: "The ruler edge is marked in inches and is used to draw square lines.",
+  },
+  {
+    id: "miter",
+    name: "45° hypotenuse",
+    text: "The 45° hypotenuse is the miter guide.",
+  },
+  {
+    id: "scribe",
+    name: "Scribe notches",
+    text: "The 1/4 inch scribe notches are for drawing a line parallel to a rip.",
+  },
+  {
+    id: "diamond",
+    name: "Diamond cutout",
+    text: "The 3-1/2 inch diamond cutout is the width of a 2x4. It marks a bird’s-mouth, or seat cut, in one motion.",
+  },
+];
+---
+
+<Base title={title} description={description} path="/tools/" extraSchema={[breadcrumbNode(crumbs)]}>
+  <header class="page-hero wrap">
+    <Breadcrumbs items={crumbs} />
+    <p class="kicker">Tools</p>
+    <h1>Contractor calculators and a speed square guide</h1>
+    <p class="lede">
+      Three job-site calculators and a labeled speed square. The square drawing is a layout diagram, not to manufacturing
+      scale. The shop is in Aberdeen, SD.
+    </p>
+  </header>
+
+  <section class="section wrap">
+    <h2>Calculators</h2>
+    <div class="choice-row" role="tablist" aria-label="Calculators">
+      <button type="button" role="tab" id="tab-concrete" aria-controls="panel-concrete" aria-selected="true">Concrete yardage</button>
+      <button type="button" role="tab" id="tab-roof" aria-controls="panel-roof" aria-selected="false">Roofing squares</button>
+      <button type="button" role="tab" id="tab-area" aria-controls="panel-area" aria-selected="false">Square footage</button>
+    </div>
+
+    <div id="panel-concrete" role="tabpanel" aria-labelledby="tab-concrete" class="calc-panel">
+      <div class="choice-row" role="group" aria-label="Concrete shape">
+        <button type="button" data-concrete-mode="rect" aria-pressed="true">Rectangular slab or footing</button>
+        <button type="button" data-concrete-mode="round" aria-pressed="false">Round column or Sonotube</button>
+      </div>
+      <div class="calc-fields" data-concrete-fields="rect">
+        <label><span>Length (ft)</span><input id="conc-length" type="number" inputmode="decimal" min="0" step="0.1" value="10" /></label>
+        <label><span>Width (ft)</span><input id="conc-width" type="number" inputmode="decimal" min="0" step="0.1" value="10" /></label>
+        <label><span>Thickness (in)</span><input id="conc-thick" type="number" inputmode="decimal" min="0" step="0.25" value="4" /></label>
+      </div>
+      <div class="calc-fields" data-concrete-fields="round" hidden>
+        <label><span>Diameter (in)</span><input id="conc-diameter" type="number" inputmode="decimal" min="0" step="0.5" value="12" /></label>
+        <label><span>Depth (ft)</span><input id="conc-depth" type="number" inputmode="decimal" min="0" step="0.1" value="4" /></label>
+        <label><span>Quantity</span><input id="conc-qty" type="number" inputmode="numeric" min="0" step="1" value="1" /></label>
+      </div>
+      <label class="waste-field"><span>Waste (%)</span><input id="conc-waste" type="number" inputmode="decimal" min="0" step="1" value="10" /></label>
+      <div class="calc-result" id="concrete-out" aria-live="polite"></div>
+    </div>
+
+    <div id="panel-roof" role="tabpanel" aria-labelledby="tab-roof" class="calc-panel" hidden>
+      <div class="calc-fields">
+        <label><span>Footprint length (ft)</span><input id="roof-length" type="number" inputmode="decimal" min="0" step="0.1" value="20" /></label>
+        <label><span>Footprint width (ft)</span><input id="roof-width" type="number" inputmode="decimal" min="0" step="0.1" value="30" /></label>
+        <label><span>Overhang each side (ft)</span><input id="roof-overhang" type="number" inputmode="decimal" min="0" step="0.1" value="1" /></label>
+      </div>
+      <label class="check-line"><input id="roof-direct" type="checkbox" /> I already know the flat square footage</label>
+      <label class="waste-field"><span>Flat square footage</span><input id="roof-flat" type="number" inputmode="decimal" min="0" step="1" value="600" disabled /></label>
+      <div class="calc-fields">
+        <label>
+          <span>Pitch</span>
+          <select id="roof-pitch">
+            <option value="0">Flat</option>
+            <option value="4" selected>4/12</option>
+            <option value="5">5/12</option>
+            <option value="6">6/12</option>
+            <option value="7">7/12</option>
+            <option value="8">8/12</option>
+            <option value="9">9/12</option>
+            <option value="10">10/12</option>
+            <option value="12">12/12</option>
+          </select>
+        </label>
+        <label>
+          <span>Waste</span>
+          <select id="roof-waste">
+            <option value="gable" selected>Gable, 10%</option>
+            <option value="hip">Hip or valley, 15%</option>
+          </select>
+        </label>
+      </div>
+      <div class="calc-result" id="roof-out" aria-live="polite"></div>
+    </div>
+
+    <div id="panel-area" role="tabpanel" aria-labelledby="tab-area" class="calc-panel" hidden>
+      <div id="area-rows"></div>
+      <p class="actions">
+        <button type="button" class="btn btn-ghost" id="area-add">Add a row</button>
+      </p>
+      <label class="waste-field"><span>Waste (%)</span><input id="area-waste" type="number" inputmode="decimal" min="0" step="1" value="10" /></label>
+      <div class="calc-result" id="area-out" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <h2>7-inch speed square</h2>
+    <p>Layout diagram, not to manufacturing scale. Tap a part of the square, or use the buttons. Both work with a keyboard.</p>
+    <div class="sq-layout">
+      <svg class="speed-square" viewBox="0 0 460 470" role="group" aria-label="Speed square diagram">
+        <g class="sq-part" data-feature="ruler" tabindex="0" role="button" aria-pressed="false" aria-label="Ruler edge">
+          <line x1="96" y1="78" x2="96" y2="360" />
+          <g fill="currentColor">
+            {Array.from({ length: 8 }, (_, inch) => (
+              <g transform={`translate(96 ${360 - inch * 40})`}>
+                <line x1="0" y1="0" x2={inch % 1 === 0 ? -16 : -10} y2="0" />
+                <text x="-22" y="4" text-anchor="end">{inch}</text>
+              </g>
+            ))}
+          </g>
+        </g>
+        <g class="sq-part" data-feature="scribe" tabindex="0" role="button" aria-pressed="false" aria-label="Scribe notches">
+          {Array.from({ length: 6 }, (_, index) => (
+            <rect x="100" y={328 - index * 40} width="14" height="6" rx="1" />
+          ))}
+        </g>
+        <g class="sq-part" data-feature="lip" tabindex="0" role="button" aria-pressed="true" aria-label="Lip or fence">
+          <path d="M96 360 H400 V398 H132 L96 360 Z" />
+          <text x="230" y="386" text-anchor="middle">Fence 7/8 in</text>
+        </g>
+        <g class="sq-part" data-feature="pivot" tabindex="0" role="button" aria-pressed="false" aria-label="Pivot point">
+          <path d="M96 360 L128 360 L128 332 L96 332 Z" />
+          <circle cx="112" cy="346" r="7" />
+          <text x="148" y="348">Pivot</text>
+        </g>
+        <g class="sq-part" data-feature="diamond" tabindex="0" role="button" aria-pressed="false" aria-label="Diamond cutout">
+          <path d="M150 250 L190 290 L150 330 L110 290 Z" />
+          <text x="210" y="294">3-1/2 in</text>
+        </g>
+        <g class="sq-part" data-feature="common" tabindex="0" role="button" aria-pressed="false" aria-label="COMMON rafter scale">
+          <line x1="150" y1="120" x2="360" y2="330" />
+          <text x="168" y="168">COMMON</text>
+        </g>
+        <g class="sq-part" data-feature="hipval" tabindex="0" role="button" aria-pressed="false" aria-label="HIP-VAL scale">
+          <line x1="186" y1="190" x2="330" y2="330" />
+          <text x="248" y="286">HIP-VAL</text>
+        </g>
+        <g class="sq-part" data-feature="degrees" tabindex="0" role="button" aria-pressed="false" aria-label="Degree scale">
+          <line x1="96" y1="78" x2="400" y2="360" />
+          <text x="130" y="100">90°</text>
+          <text x="250" y="210">45°</text>
+          <text x="360" y="340">0°</text>
+        </g>
+        <g class="sq-part" data-feature="miter" tabindex="0" role="button" aria-pressed="false" aria-label="45 degree miter">
+          <circle cx="248" cy="219" r="16" />
+          <text x="248" y="200" text-anchor="middle">Miter</text>
+        </g>
+      </svg>
+      <div>
+        <div class="choice-row" role="list">
+          {
+            features.map((feature, index) => (
+              <button type="button" data-feature-btn={feature.id} aria-pressed={index === 0 ? "true" : "false"}>
+                {feature.name}
+              </button>
+            ))
+          }
+        </div>
+        <p class="feature-copy" id="sq-copy" aria-live="polite">{features[0].text}</p>
+      </div>
+    </div>
+  </section>
+
+  <QuoteCta />
+</Base>
+
+<script>
+  import { concreteVolume, roofingSquares, squareFootage, type AreaRow } from "../lib/calculators";
+
+  const features: Record<string, string> = {
+    lip: "The lip, or fence, is the heel. It is 7/8 inch thick and is held against the board edge.",
+    pivot: "The pivot is the stepped corner opposite the 45° edge. Set it on the board and swing the square for an angle or a rafter cut.",
+    degrees: "The degree scale runs from 0° to 90° along the hypotenuse.",
+    common: "The COMMON scale marks rafter pitch for a common rafter.",
+    hipval: "The HIP-VAL scale marks hip and valley pitch. Those cuts are figured on a 17 inch run.",
+    ruler: "The ruler edge is marked in inches and is used to draw square lines.",
+    miter: "The 45° hypotenuse is the miter guide.",
+    scribe: "The 1/4 inch scribe notches are for drawing a line parallel to a rip.",
+    diamond: "The 3-1/2 inch diamond cutout is the width of a 2x4. It marks a bird’s-mouth, or seat cut, in one motion.",
+  };
+
+  const num = (value: number, digits = 2) =>
+    value.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: digits });
+
+  function readNumber(id: string): number {
+    const field = document.querySelector<HTMLInputElement | HTMLSelectElement>(`#${id}`);
+    if (!field) return 0;
+    const raw = field instanceof HTMLInputElement ? field.valueAsNumber : Number(field.value);
+    return Number.isFinite(raw) ? raw : 0;
+  }
+
+  function concreteMode(): "rect" | "round" {
+    const pressed = document.querySelector<HTMLButtonElement>("[data-concrete-mode][aria-pressed='true']");
+    return pressed?.dataset.concreteMode === "round" ? "round" : "rect";
+  }
+
+  function renderConcrete() {
+    const mode = concreteMode();
+    for (const panel of document.querySelectorAll<HTMLElement>("[data-concrete-fields]")) {
+      panel.hidden = panel.dataset.concreteFields !== mode;
+    }
+    const result =
+      mode === "rect"
+        ? concreteVolume({
+            mode: "rect",
+            lengthFt: readNumber("conc-length"),
+            widthFt: readNumber("conc-width"),
+            thicknessIn: readNumber("conc-thick"),
+            wastePct: readNumber("conc-waste"),
+          })
+        : concreteVolume({
+            mode: "round",
+            diameterIn: readNumber("conc-diameter"),
+            depthFt: readNumber("conc-depth"),
+            quantity: readNumber("conc-qty"),
+            wastePct: readNumber("conc-waste"),
+          });
+    const out = document.querySelector("#concrete-out");
+    if (!out) return;
+    out.innerHTML = [
+      `<p>Cubic feet: <strong>${num(result.cubicFeet)}</strong></p>`,
+      `<p>Cubic yards: <strong>${num(result.cubicYards)}</strong></p>`,
+      `<p>Ready-mix, rounded up to the next 1/4 yard: <strong>${num(result.yardsQuarter)}</strong></p>`,
+      `<p>80 lb bags (0.60 cu ft), rounded up: <strong>${result.bags80}</strong></p>`,
+      `<p>60 lb bags (0.45 cu ft), rounded up: <strong>${result.bags60}</strong></p>`,
+    ].join("");
+  }
+
+  function renderRoof() {
+    const direct = document.querySelector<HTMLInputElement>("#roof-direct")?.checked ?? false;
+    for (const id of ["roof-length", "roof-width", "roof-overhang"]) {
+      const field = document.querySelector<HTMLInputElement>(`#${id}`);
+      if (field) field.disabled = direct;
+    }
+    const flat = document.querySelector<HTMLInputElement>("#roof-flat");
+    if (flat) flat.disabled = !direct;
+    const result = roofingSquares({
+      lengthFt: readNumber("roof-length"),
+      widthFt: readNumber("roof-width"),
+      overhangFt: readNumber("roof-overhang"),
+      flatSqFt: direct ? readNumber("roof-flat") : null,
+      pitchRise: readNumber("roof-pitch"),
+      waste: document.querySelector<HTMLSelectElement>("#roof-waste")?.value === "hip" ? "hip" : "gable",
+    });
+    const out = document.querySelector("#roof-out");
+    if (!out) return;
+    out.innerHTML = [
+      `<p>Flat area used: <strong>${num(result.flatSqFt, 1)}</strong> sq ft</p>`,
+      `<p>Pitch multiplier: <strong>${num(result.multiplier, 3)}</strong></p>`,
+      `<p>Pitched area: <strong>${num(result.pitchedSqFt, 1)}</strong> sq ft</p>`,
+      `<p>With waste: <strong>${num(result.withWasteSqFt, 1)}</strong> sq ft</p>`,
+      `<p>Squares (100 sq ft): <strong>${num(result.squares, 2)}</strong></p>`,
+      `<p>Shingle bundles (3 per square), rounded up: <strong>${result.bundles}</strong></p>`,
+    ].join("");
+  }
+
+  function areaRow(label = "", length = "", width = "", cutout = false): HTMLElement {
+    const row = document.createElement("div");
+    row.className = "area-row";
+    row.innerHTML = `
+      <label><span>Label</span><input type="text" maxlength="40" value="${label}" /></label>
+      <label><span>Length (ft)</span><input type="number" inputmode="decimal" min="0" step="0.1" value="${length}" /></label>
+      <label><span>Width (ft)</span><input type="number" inputmode="decimal" min="0" step="0.1" value="${width}" /></label>
+      <label class="check-line"><input type="checkbox" ${cutout ? "checked" : ""} /> Cutout / subtract</label>
+      <button type="button" class="btn btn-ghost" data-remove-row>Remove</button>
+    `;
+    return row;
+  }
+
+  function readRows(): AreaRow[] {
+    return [...document.querySelectorAll<HTMLElement>(".area-row")].map((row) => {
+      const fields = row.querySelectorAll("input");
+      const length = fields[1]?.valueAsNumber;
+      const width = fields[2]?.valueAsNumber;
+      return {
+        lengthFt: Number.isFinite(length) ? length : 0,
+        widthFt: Number.isFinite(width) ? width : 0,
+        cutout: fields[3]?.checked ?? false,
+      };
+    });
+  }
+
+  function renderArea() {
+    const result = squareFootage(readRows(), readNumber("area-waste"));
+    const out = document.querySelector("#area-out");
+    if (!out) return;
+    const note = result.netSqFt < 0 ? "<p>Cutouts are larger than the areas being added.</p>" : "";
+    out.innerHTML = [
+      note,
+      `<p>Net square feet: <strong>${num(result.netSqFt)}</strong></p>`,
+      `<p>With waste: <strong>${num(result.withWasteSqFt)}</strong> sq ft</p>`,
+      `<p>Square yards: <strong>${num(result.sqYards)}</strong></p>`,
+    ].join("");
+  }
+
+  const rows = document.querySelector("#area-rows");
+  rows?.append(areaRow("Room", "10", "12", false));
+  document.querySelector("#area-add")?.addEventListener("click", () => {
+    rows?.append(areaRow());
+    renderArea();
+  });
+  rows?.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLButtonElement) || !target.matches("[data-remove-row]")) return;
+    const all = rows.querySelectorAll(".area-row");
+    if (all.length <= 1) return;
+    target.closest(".area-row")?.remove();
+    renderArea();
+  });
+  rows?.addEventListener("input", renderArea);
+  document.querySelector("#area-waste")?.addEventListener("input", renderArea);
+
+  function bindConcrete() {
+    for (const button of document.querySelectorAll<HTMLButtonElement>("[data-concrete-mode]")) {
+      button.addEventListener("click", () => {
+        for (const other of document.querySelectorAll<HTMLButtonElement>("[data-concrete-mode]")) {
+          other.setAttribute("aria-pressed", other === button ? "true" : "false");
+        }
+        renderConcrete();
+      });
+    }
+    for (const id of ["conc-length", "conc-width", "conc-thick", "conc-diameter", "conc-depth", "conc-qty", "conc-waste"]) {
+      document.querySelector(`#${id}`)?.addEventListener("input", renderConcrete);
+    }
+  }
+
+  function bindRoof() {
+    for (const id of ["roof-length", "roof-width", "roof-overhang", "roof-flat", "roof-pitch", "roof-waste", "roof-direct"]) {
+      document.querySelector(`#${id}`)?.addEventListener("input", renderRoof);
+      document.querySelector(`#${id}`)?.addEventListener("change", renderRoof);
+    }
+  }
+
+  const calcTabs = [...document.querySelectorAll<HTMLButtonElement>("[aria-controls^='panel-']")].filter((button) =>
+    button.id.startsWith("tab-"),
+  );
+  function showCalc(id: string) {
+    for (const tab of calcTabs) {
+      const on = tab.getAttribute("aria-controls") === id;
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      const panel = document.getElementById(tab.getAttribute("aria-controls") || "");
+      if (panel) panel.hidden = !on;
+    }
+  }
+  calcTabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => showCalc(tab.getAttribute("aria-controls") || ""));
+    tab.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      const next = event.key === "ArrowRight" ? index + 1 : index - 1;
+      const target = calcTabs[(next + calcTabs.length) % calcTabs.length];
+      target.focus();
+      target.click();
+    });
+  });
+
+  function selectFeature(id: string) {
+    const text = features[id];
+    if (!text) return;
+    for (const part of document.querySelectorAll<HTMLElement>(".sq-part")) {
+      const on = part.dataset.feature === id;
+      part.classList.toggle("is-on", on);
+      part.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    for (const button of document.querySelectorAll<HTMLButtonElement>("[data-feature-btn]")) {
+      button.setAttribute("aria-pressed", button.dataset.featureBtn === id ? "true" : "false");
+    }
+    const copy = document.querySelector("#sq-copy");
+    if (copy) copy.textContent = text;
+  }
+
+  for (const part of document.querySelectorAll<HTMLElement>(".sq-part")) {
+    const id = part.dataset.feature || "";
+    part.addEventListener("click", () => selectFeature(id));
+    part.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      selectFeature(id);
+    });
+  }
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-feature-btn]")) {
+    button.addEventListener("click", () => selectFeature(button.dataset.featureBtn || ""));
+  }
+
+  bindConcrete();
+  bindRoof();
+  renderConcrete();
+  renderRoof();
+  renderArea();
+  selectFeature("lip");
+</script>
