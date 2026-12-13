@@ -59,3 +59,20 @@ function current(href: string): boolean {
     </div>
   </div>
 </header>
+<script>
+  const menu = document.querySelector(".nav-details");
+  if (menu instanceof HTMLDetailsElement) {
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menu.open = false;
+      });
+    });
+    document.addEventListener("click", (event) => {
+      if (!menu.open) return;
+      if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") menu.open = false;
+    });
+  }
+</script>

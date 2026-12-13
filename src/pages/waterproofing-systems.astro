@@ -52,30 +52,23 @@ const defaultEstimate = materialEstimate("kerdi", "tub35");
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <th scope="row">What it is</th>
-            {systems.map((system) => <td>{system.form}</td>)}
-          </tr>
-          <tr>
-            <th scope="row">Perm rating</th>
-            {systems.map((system) => <td>{system.perms}</td>)}
-          </tr>
-          <tr>
-            <th scope="row">Steam</th>
-            {systems.map((system) => <td>{system.steam}</td>)}
-          </tr>
-          <tr>
-            <th scope="row">Seams</th>
-            {systems.map((system) => <td>{system.seams}</td>)}
-          </tr>
-          <tr>
-            <th scope="row">Thinset</th>
-            {systems.map((system) => <td>{system.thinset}</td>)}
-          </tr>
-          <tr>
-            <th scope="row">Flood test</th>
-            {systems.map((system) => <td>{system.flood}</td>)}
-          </tr>
+          {
+            [
+              ["What it is", "form"],
+              ["Perm rating", "perms"],
+              ["Steam", "steam"],
+              ["Seams", "seams"],
+              ["Thinset", "thinset"],
+              ["Flood test", "flood"],
+            ].map(([label, key]) => (
+              <tr>
+                <th scope="row">{label}</th>
+                {systems.map((system) => (
+                  <td data-label={system.name}>{system[key as keyof typeof system]}</td>
+                ))}
+              </tr>
+            ))
+          }
         </tbody>
       </table>
     </div>
